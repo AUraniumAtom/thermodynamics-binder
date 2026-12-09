@@ -1,0 +1,155 @@
+% ==============================================================================
+% CHAPTER 2: PROPERTIES OF PURE SUBSTANCES & PHASES
+% ==============================================================================
+\chapter{Properties of Pure Substances \& Phase Transitions}
+\label{chap:phases}
+\flushbottom
+
+A \textbf{pure substance} has a fixed chemical composition throughout (e.g., water, nitrogen, carbon dioxide). It can exist in multiple distinct phases simultaneously while maintaining chemical homogeneity.
+
+\section{Phase Transitions \& Latent Heat}
+\index{phase transitions} \index{latent heat} \index{sensible heat}
+The six fundamental phase transitions are:
+\begin{multicols}{2}
+\begin{itemize}[noitemsep]
+  \item Solid $\to$ Liquid: \textbf{Melting (Fusion)}
+  \item Liquid $\to$ Solid: \textbf{Freezing (Solidification)}
+  \item Liquid $\to$ Gas: \textbf{Vaporization (Boiling/Evap.)}
+  \item Gas $\to$ Liquid: \textbf{Condensation}
+  \item Solid $\to$ Gas: \textbf{Sublimation}
+  \item Gas $\to$ Solid: \textbf{Deposition}
+\end{itemize}
+\end{multicols}
+
+\begin{eqncard}[sensible_latent]{Sensible and Latent Heat Equations}
+\begin{align}
+  \text{Sensible Heat:}\quad Q &= mc\,\Delta T = nc_m\,\Delta T \\
+  \text{Latent Heat:}\quad Q &= \pm m L
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item $Q$: Thermal energy transferred into or out of the system (\si{\joule}).
+  \item $m$: Mass of the substance undergoing temperature/phase change (\si{\kilogram}).
+  \item $c$: Specific heat capacity of the substance (\si{\joule\per\kilogram\per\kelvin}).
+  \item $c_m$: Molar heat capacity (\si{\joule\per\mole\per\kelvin}).
+  \item $\Delta T$: Temperature change $T_{\text{final}} - T_{\text{initial}}$ (\si{\kelvin} or $\celsiusdeg$).
+  \item $L$: Latent heat of transformation (\si{\joule\per\kilogram}): $L_f$ for fusion, $L_v$ for vaporization, $L_s$ for sublimation.
+\end{itemize}
+\textbf{When to Use:} Use sensible heat when temperature changes within a single stable phase. Use latent heat during an isothermal phase transition at the saturation boundary.
+\end{eqncard}
+
+\section{Phase Diagrams: P-T and P-v Projections}
+\index{phase diagram} \index{triple point} \index{critical point}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    % Axes
+    \draw[-{Stealth[length=3mm]}, thick] (0,0) -- (7,0) node[right, font=\bfseries] {$T$ (Temperature)};
+    \draw[-{Stealth[length=3mm]}, thick] (0,0) -- (0,5) node[above, font=\bfseries] {$P$ (Pressure)};
+
+    % Triple point & Critical point coordinates
+    \coordinate (TP) at (2.5, 1.6);
+    \coordinate (CP) at (5.5, 4.0);
+
+    % Solid-Gas (Sublimation curve)
+    \draw[very thick, color=secTeal] (0.3, 0.2) to[out=20, in=230] (TP);
+    \node[secTeal, font=\small, rotate=30] at (1.3, 0.7) {Sublimation Curve};
+
+    % Liquid-Gas (Vaporization curve)
+    \draw[very thick, color=chapBlue] (TP) to[out=30, in=200] (CP);
+    \node[chapBlue, font=\small, rotate=35] at (4.0, 2.7) {Vaporization Curve};
+
+    % Solid-Liquid: Normal vs Water anomalous
+    \draw[very thick, color=red!80!black, dashed] (TP) to[out=110, in=260] (2.1, 4.7) node[above, font=\footnotesize, align=center] {Water ($\mathrm{H}_2\mathrm{O}$)\\(Negative Slope)};
+    \draw[very thick, color=blue!80!black] (TP) to[out=70, in=250] (3.2, 4.7) node[above, font=\footnotesize, align=center] {Typical Substance\\(Positive Slope)};
+
+    % Points
+    \filldraw[black] (TP) circle (2.5pt) node[below right=2pt, font=\bfseries] {Triple Point ($T_t, P_t$)};
+    \filldraw[red!80!black] (CP) circle (2.5pt) node[right=2pt, font=\bfseries] {Critical Point ($T_c, P_c$)};
+
+    % Phase Labels
+    \node[font=\large\bfseries\color{gray!80!black}] at (1.0, 3.2) {SOLID};
+    \node[font=\large\bfseries\color{gray!80!black}] at (3.4, 3.6) {LIQUID};
+    \node[font=\large\bfseries\color{gray!80!black}] at (4.8, 1.2) {VAPOR / GAS};
+    \node[font=\bfseries\color{orange!80!black}, align=center] at (5.8, 4.7) {Supercritical\\Fluid Region};
+  \end{tikzpicture}
+  \caption{General pressure-temperature ($P$-$T$) phase diagram comparing normal substances with the anomalous negative melting slope of water.}
+  \label{fig:pt_diagram}
+\end{figure}
+
+\begin{keyconcept}{The Anomaly of Water's Melting Slope}
+For almost all pure substances, the solid-liquid equilibrium boundary exhibits a \textbf{positive slope} ($dP/dT > 0$), because the solid phase is denser than the liquid phase ($v_s < v_l$).
+Water is anomalous: ice expands upon freezing ($v_{\text{ice}} > v_{\text{liquid}}$). By the Clapeyron equation:
+\[
+  \frac{dP}{dT} = \frac{L_f}{T(v_l - v_s)} < 0
+\]
+The melting curve slopes \textbf{backward (to the left)}. Increasing pressure on ice near $0\celsiusdeg$ melts it into water!
+\end{keyconcept}
+
+\section{The Ideal Gas Law \& Empirical Gas Laws}
+\index{Ideal Gas Law} \index{Boyle's Law} \index{Charles's Law}
+
+\begin{eqncard}[ideal_gas]{The Ideal Gas Law}
+\begin{align}
+  PV &= nRT \\
+  PV &= Nk_B T \\
+  P &= \rho R_{\text{specific}} T
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item $P$: Absolute pressure (\si{\pascal} or \si{\newton\per\metre\squared}). Note: $\SI{1}{\text{atm}} = \SI{101325}{\pascal} = \SI{101.325}{\kilo\pascal}$.
+  \item $V$: Volume occupied by gas (\si{\metre\cubed}). Note: $\SI{1}{\litre} = \SI{1e-3}{\metre\cubed} = \SI{1000}{\centi\metre\cubed}$.
+  \item $n$: Amount of substance (\si{\mole}). $N$: Number of individual molecules.
+  \item $R$: Universal gas constant $= \SI{8.314462618}{\joule\per\mole\per\kelvin}$.
+  \item $k_B$: Boltzmann constant $= R/N_A = \SI{1.380649e-23}{\joule\per\kelvin}$.
+  \item $\rho$: Mass density $= m/V$ (\si{\kilogram\per\metre\cubed}).
+  \item $R_{\text{specific}}$: Specific gas constant $= R/M$ where $M$ is molar mass in \si{\kilogram\per\mole}. For dry air: $R_{\text{air}} \approx \SI{287.05}{\joule\per\kilogram\per\kelvin}$.
+\end{itemize}
+\textbf{When to Use:} Extremely accurate for low-to-moderate pressures ($P \ll P_c$) and high temperatures ($T \gg T_c$) where molecular volume and intermolecular attractive forces are negligible.
+\end{eqncard}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Classical Empirical Gas Laws as Special Cases of $PV = nRT$}
+  \label{tab:gas_laws}
+  \begin{tabularx}{\textwidth}{@{} l l c X @{}}
+    \toprule
+    \textbf{Law Name} & \textbf{Constant Parameters} & \textbf{Proportionality} & \textbf{Mathematical Equation} \\
+    \midrule
+    \textbf{Boyle's Law}         & $n, T$ (Isothermal) & $P \propto \frac{1}{V}$ & $P_1 V_1 = P_2 V_2$ \\
+    \textbf{Charles's Law}       & $n, P$ (Isobaric)   & $V \propto T$           & $\frac{V_1}{T_1} = \frac{V_2}{T_2}$ \\
+    \textbf{Gay-Lussac's Law}    & $n, V$ (Isochoric)  & $P \propto T$           & $\frac{P_1}{T_1} = \frac{P_2}{T_2}$ \\
+    \textbf{Avogadro's Law}      & $P, T$              & $V \propto n$           & $\frac{V_1}{n_1} = \frac{V_2}{n_2}$ \\
+    \textbf{Combined Gas Law}    & $n$ (Fixed mass)    & $\frac{PV}{T} = \text{const}$ & $\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$ \\
+    \textbf{Dalton's Partial $P$}& Mixture at $T, V$   & $P_{\text{tot}} = \sum P_i$ & $P_i = x_i P_{\text{tot}} = \left(\frac{n_i}{n_{\text{tot}}}\right)P_{\text{tot}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Real Gases: The van der Waals Equation}
+\index{van der Waals} \index{compressibility factor}
+At elevated pressures or near the saturation dome, intermolecular attractions and finite molecular volumes cause real gases to diverge from ideal behavior. The \textbf{compressibility factor} $Z$ quantifies this deviation:
+\[
+  Z = \frac{P v}{R T} = \frac{P V}{n R T} \qquad (\text{For ideal gas: } Z \equiv 1)
+\]
+
+\begin{eqncard}[vdw]{van der Waals Equation of State}
+\begin{equation}
+  \left( P + \frac{a n^2}{V^2} \right) (V - n b) = n R T \quad \iff \quad \left( P + \frac{a}{v^2} \right) (v - b) = R T
+\end{equation}
+\tcblower
+\textbf{Variables \& Correction Constants:}
+\begin{itemize}[noitemsep]
+  \item $\frac{a n^2}{V^2}$: \textbf{Intermolecular Attraction Correction.} Long-range van der Waals attractions pull molecules toward the interior, reducing the measured wall collision pressure. Constant $a$ has units \si{\pascal\metre\tothe{6}\per\mole\squared}.
+  \item $n b$: \textbf{Excluded Volume Correction.} Represents the finite physical volume occupied by the hard-sphere molecules themselves. Constant $b$ has units \si{\metre\cubed\per\mole}.
+\end{itemize}
+\textbf{Critical Point Relations:}
+At the critical point on a $P$-$v$ isotherm, both the first and second derivatives vanish: $(\partial P/\partial v)_{T_c} = 0$ and $(\partial^2 P/\partial v^2)_{T_c} = 0$. This yields:
+\[
+  a = \frac{27 R^2 T_c^2}{64 P_c}, \qquad b = \frac{R T_c}{8 P_c}, \qquad Z_c = \frac{P_c v_c}{R T_c} = \frac{3}{8} = 0.375
+\]
+\end{eqncard}
+

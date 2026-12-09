@@ -1,0 +1,82 @@
+name: Build Thermodynamics Binder
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build PDF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Compile with pdfLaTeX
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          texlive_version: '2026'
+          root_file: ThermodynamicsBinder.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+          latexmk_shell_escape: 'false'
+
+      - name: Verify PDF and check for undefined references
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdf="build/ThermodynamicsBinder.pdf"
+          log="build/ThermodynamicsBinder.log"
+          if [ ! -f "$pdf" ]; then
+            echo "Expected PDF not found at $pdf" >&2
+            exit 1
+          fi
+          if [ ! -f "$log" ]; then
+            echo "Expected LaTeX log not found at $log" >&2
+            exit 1
+          fi
+          if grep -Eq 'LaTeX Warning: (Reference|Citation)|There were undefined (references|citations)' "$log"; then
+            echo "Undefined references or citations detected:" >&2
+            grep -En 'LaTeX Warning: (Reference|Citation)|There were undefined' "$log" >&2 || true
+            exit 1
+          fi
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: thermodynamics-binder-pdf
+          path: build/ThermodynamicsBinder.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download PDF artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: thermodynamics-binder-pdf
+          path: dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/ThermodynamicsBinder.pdf" \
+            --title "Thermodynamics Binder ${GITHUB_REF_NAME}" \
+            --generate-notes

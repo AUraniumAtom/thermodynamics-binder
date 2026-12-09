@@ -1,0 +1,415 @@
+% ==============================================================================
+% CHAPTER 1: THERMODYNAMIC SYSTEMS & FOUNDATIONS
+% ==============================================================================
+\chapter{Thermodynamic Systems \& Foundations}
+\label{chap:foundations}
+
+Thermodynamics is the macroscopic science governing the transformations of energy between heat, work, and internal storage mechanisms. Unlike statistical mechanics—which derives properties from microscopic atomic configurations—classical thermodynamics relies strictly on macroscopic state variables measurable in a laboratory: pressure, temperature, volume, and mass.
+
+\section{Systems, Surroundings, and Boundaries}
+\index{system} \index{boundary} \index{surroundings}
+In thermodynamic analysis, our universe is formally partitioned into two domains:
+\begin{itemize}
+  \item \textbf{System:} The precisely specified quantity of matter or region in space selected for thermodynamic evaluation.
+  \item \textbf{Surroundings:} Everything external to the thermodynamic system.
+  \item \textbf{Boundary:} The real or imaginary surface separating system from surroundings. Boundaries may be fixed or movable, and diathermal (heat-permeable) or adiabatic (heat-impermeable).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % Open System
+    \draw[thick, fill=blue!5, rounded corners=4mm] (0,0) rectangle (3.5,2.5);
+    \node[font=\bfseries\color{chapBlue}] at (1.75,1.25) {Open System};
+    \draw[-{Stealth[length=2.5mm]}, thick, red!80!black] (-0.8,1.8) -- (0.2,1.8) node[midway, above, font=\small] {Mass In};
+    \draw[-{Stealth[length=2.5mm]}, thick, red!80!black] (3.3,1.8) -- (4.3,1.8) node[midway, above, font=\small] {Mass Out};
+    \draw[-{Stealth[length=2.5mm]}, thick, orange!90!black] (-0.8,0.7) -- (0.2,0.7) node[midway, below, font=\small] {Energy};
+    \draw[-{Stealth[length=2.5mm]}, thick, orange!90!black] (3.3,0.7) -- (4.3,0.7) node[midway, below, font=\small] {Energy};
+    \node[below, font=\footnotesize] at (1.75,-0.1) {Control Volume (Turbine, Nozzle)};
+
+    % Closed System
+    \draw[thick, fill=green!5, rounded corners=4mm] (5.5,0) rectangle (9,2.5);
+    \node[font=\bfseries\color{chapBlue}] at (7.25,1.25) {Closed System};
+    \draw[thick, red!80!black] (4.7,1.8) -- (5.7,1.8) node[midway, above, font=\small] {\cancel{Mass}};
+    \draw[-{Stealth[length=2.5mm]}, thick, orange!90!black] (4.7,0.7) -- (5.7,0.7) node[midway, below, font=\small] {Energy};
+    \draw[-{Stealth[length=2.5mm]}, thick, orange!90!black] (8.8,0.7) -- (9.8,0.7) node[midway, below, font=\small] {Energy};
+    \node[below, font=\footnotesize] at (7.25,-0.1) {Control Mass (Piston-Cylinder)};
+
+    % Isolated System
+    \draw[very thick, fill=gray!10, rounded corners=4mm, dashed] (11,0) rectangle (14.5,2.5);
+    \node[font=\bfseries\color{chapBlue}] at (12.75,1.25) {Isolated System};
+    \node[font=\small\color{red!80!black}] at (12.75,0.7) {No Mass Transfer};
+    \node[font=\small\color{red!80!black}] at (12.75,1.8) {No Energy Transfer};
+    \node[below, font=\footnotesize] at (12.75,-0.1) {Insulated Rigid Tank, Universe};
+  \end{tikzpicture}
+  \caption{Schematic classification of thermodynamic systems by boundary permeability.}
+  \label{fig:systems}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of Thermodynamic System Classifications}
+  \label{tab:system_comparison}
+  \begin{tabularx}{\textwidth}{@{} l c c X @{}}
+    \toprule
+    \textbf{System Type} & \textbf{Mass Flux?} & \textbf{Energy Flux?} & \textbf{Canonical Physical Examples} \\
+    \midrule
+    \textbf{Open (Control Volume)}   & \textbf{Yes} & \textbf{Yes} & Steam turbine, jet engine nozzle, human lungs, throttling valve. \\
+    \textbf{Closed (Control Mass)}  & \textbf{No}  & \textbf{Yes} & Gas sealed in a piston-cylinder with heat exchange, pressure cooker. \\
+    \textbf{Isolated}               & \textbf{No}  & \textbf{No}  & Idealized Dewar flask, rigid insulated container, the physical universe. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Intensive and Extensive Properties}
+\index{intensive property} \index{extensive property}
+Properties describe the physical state of a system. They are mathematically categorized by how they scale when identical subsystems are joined:
+
+\begin{keyconcept}{The Partition Test (Halving Test)}
+Imagine a system in macroscopic equilibrium divided down the center by an imaginary impermeable wall into two equal halves.
+\begin{itemize}
+  \item An \textbf{Intensive Property} remains completely unchanged in each sub-volume:
+  \[
+    T_{\text{half}} = T_{\text{total}}, \quad P_{\text{half}} = P_{\text{total}}, \quad \rho_{\text{half}} = \rho_{\text{total}}
+  \]
+  \item An \textbf{Extensive Property} is halved when the system is halved; its value is the direct sum over all sub-parts:
+  \[
+    V_{\text{half}} = \frac{1}{2}V_{\text{total}}, \quad m_{\text{half}} = \frac{1}{2}m_{\text{total}}, \quad U_{\text{half}} = \frac{1}{2}U_{\text{total}}, \quad S_{\text{half}} = \frac{1}{2}S_{\text{total}}
+  \]
+\end{itemize}
+\end{keyconcept}
+
+\begin{gotcha}{Specific Properties are Always Intensive!}
+Dividing any extensive property by mass yields a \textbf{specific property} (denoted by lowercase symbols), which is strictly \textbf{intensive}:
+\[
+  \text{Specific volume: } v = \frac{V}{m} \quad [\si{\metre\cubed\per\kilogram}], \qquad
+  \text{Specific internal energy: } u = \frac{U}{m} \quad [\si{\joule\per\kilogram}]
+\]
+Test writers often ask: ``Is specific heat capacity intensive or extensive?'' It is \textbf{intensive}! Total heat capacity $C = mc$ is \textbf{extensive}.
+\end{gotcha}
+
+\section{Thermodynamic Equilibrium \& The Zeroth Law}
+\index{equilibrium} \index{Zeroth Law}
+A system is in \textbf{thermodynamic equilibrium} if and only if it simultaneously satisfies:
+\begin{enumerate}
+  \item \textbf{Thermal Equilibrium:} Temperature is spatially uniform and stable across time ($\nabla T = 0$).
+  \item \textbf{Mechanical Equilibrium:} Net mechanical forces are balanced; pressure is uniform throughout (neglecting small hydrostatic head).
+  \item \textbf{Phase Equilibrium:} The mass of each phase remains constant over time.
+  \item \textbf{Chemical Equilibrium:} Chemical composition is stable; no net chemical reactions occur ($\sum \nu_i \mu_i = 0$).
+\end{enumerate}
+
+\begin{keyconcept}{The Zeroth Law of Thermodynamics}
+If two bodies $A$ and $B$ are each in separate thermal equilibrium with a third body $C$, then $A$ and $B$ are in mutual thermal equilibrium with each other:
+\[
+  (T_A = T_C) \;\land\; (T_B = T_C) \implies T_A = T_B
+\]
+\textbf{Significance:} Formulated formally by Ralph H. Fowler in 1935 (after the First and Second Laws were deeply established), it provides the indispensable logical foundation for the concept of \textbf{temperature} as an empirical state variable and enables the operation of all thermometers.
+\end{keyconcept}
+
+\raggedbottom
+\section{Temperature Scales and Conversions}
+\index{temperature scales} \index{Kelvin} \index{Rankine} \index{ITS-90}
+
+A \textbf{temperature scale} is a calibrated numerical map from a thermometric property---the length of a mercury column, the pressure of a fixed-volume gas, the resistance of a platinum wire, or the spectrum of a blackbody---to a temperature. A scale is therefore not the same thing as temperature itself. Every empirical scale requires (i) a reproducible zero or offset, (ii) a unit size fixed by two reproducible reference states, and (iii) an interpolation rule that assigns values between those states.
+
+\begin{keyconcept}{Two-Point Calibration: The Master Conversion Formula}
+For any \emph{linear} scale, let \(X_0\) be the reading at the ice point (\(0\celsiusdeg\)) and \(X_{100}\) the reading at the steam point (\(100\celsiusdeg\)) at standard pressure. Then
+\[
+  T_{\celsiusdeg} = \frac{100\left(X - X_0\right)}{X_{100} - X_0},
+  \qquad
+  T_{\text{K}} = 273.15 + \frac{100\left(X - X_0\right)}{X_{100} - X_0}.
+\]
+Equivalently, the scale reading is
+\[
+  X = X_0 + \frac{X_{100} - X_0}{100}\,T_{\celsiusdeg}.
+\]
+The sign of the denominator automatically handles \textbf{inverted scales}: for Delisle, \(X_0 = 150\) and \(X_{100} = 0\), so the formula returns \(T_{\celsiusdeg} = \tfrac{2}{3}(150 - X)\). For Newton, \(X_0 = 0\) and \(X_{100} = 33\), so \(T_{\celsiusdeg} = \tfrac{100}{33}X\). This two-point formula is the fastest way to convert \emph{any} scale whose fixed points are stated in a problem.
+\end{keyconcept}
+
+\subsection{Equation-Convertible Scales}
+\index{absolute temperature} \index{relative temperature}
+
+\begin{eqncard}[temp_conv]{Temperature Scale Conversions}
+\begin{align}
+  T_{\text{K}} &= T_{\celsiusdeg} + 273.15 \\
+  T_{\celsiusdeg} &= \frac{5}{9}\left(T_{\fahrenheitdeg} - 32\right) \\
+  T_{\fahrenheitdeg} &= \frac{9}{5}T_{\celsiusdeg} + 32 \\
+  T_{\rankinedeg} &= T_{\fahrenheitdeg} + 459.67 = 1.8 \cdot T_{\text{K}}
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item $T_{\text{K}}$: Absolute temperature in Kelvins (\si{\kelvin}). Never written with a degree symbol (write K, not $^{\circ}\mathrm{K}$).
+  \item $T_{\celsiusdeg}$: Metric relative temperature in degrees Celsius ($\celsiusdeg$). Originally set as $100\celsiusdeg$ for the freezing point of water and $0\celsiusdeg$ for the boiling point of water at standard atmospheric pressure.
+  \item $T_{\fahrenheitdeg}$: English relative temperature in degrees Fahrenheit ($\fahrenheitdeg$).
+  \item $T_{\rankinedeg}$: English absolute temperature in degrees Rankine ($\rankinedeg$).
+\end{itemize}
+\textbf{Anchor Points (1 atm):} Ice point \(273.15\kelvindeg = 0\celsiusdeg = 32\fahrenheitdeg = 491.67\rankinedeg\). Steam point \(373.15\kelvindeg = 100\celsiusdeg = 212\fahrenheitdeg = 671.67\rankinedeg\). Absolute zero \(0\kelvindeg = -273.15\celsiusdeg = -459.67\fahrenheitdeg = 0\rankinedeg\).
+
+\textbf{When to Use:} Use Kelvin for all thermodynamic formulas ($PV=nRT$, $\dot{Q}=\sigma \varepsilon A T^4$, $\eta = 1 - T_C/T_H$). Rankine is the absolute scale for Imperial units.
+\end{eqncard}
+
+\begin{eqncard}[historical_fixed]{Historical Fixed-Point Temperature Scales}
+\begin{align}
+  T_{\celsiusdeg} &= \frac{100}{33}T_{\newtondeg} = 3.0303\,T_{\newtondeg} \\
+  T_{\celsiusdeg} &= \frac{40}{21}\left(T_{\romerdeg} - 7.5\right) \\
+  T_{\celsiusdeg} &= \frac{5}{4}T_{\reaumurdeg} = 1.25\,T_{\reaumurdeg} \\
+  T_{\celsiusdeg} &= \frac{2}{3}\left(150 - T_{\delisledeg}\right) = 100 - \frac{2}{3}T_{\delisledeg} \\[2pt]
+  T_{\newtondeg} &= 0.33\,T_{\celsiusdeg} \\
+  T_{\romerdeg} &= 0.525\,T_{\celsiusdeg} + 7.5 \\
+  T_{\reaumurdeg} &= 0.8\,T_{\celsiusdeg} \\
+  T_{\delisledeg} &= 150 - 1.5\,T_{\celsiusdeg}
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item \(T_{\newtondeg}\): Newton temperature ($\newtondeg$). Ice point \(0\newtondeg\), steam point \(33\newtondeg\); \(1\newtondeg = \frac{100}{33}\kelvindeg \approx 3.030\kelvindeg\). Newton's original data were not perfectly linear, but the \(0\)--\(33\) convention is the standard conversion. Absolute zero is \(-90.14\newtondeg\).
+  \item \(T_{\romerdeg}\): R\o mer temperature ($\romerdeg$). Zero is the freezing point of brine, the ice point is \(7.5\romerdeg\), and the steam point is \(60\romerdeg\); \(1\romerdeg = \frac{40}{21}\kelvindeg \approx 1.905\kelvindeg\). Absolute zero is \(-135.90\romerdeg\). Do not confuse $\romerdeg$ with Rankine or R\'eaumur.
+  \item \(T_{\reaumurdeg}\): R\'eaumur temperature ($\reaumurdeg$, also written $\reaumuralt$). Ice point \(0\reaumurdeg\), steam point \(80\reaumurdeg\); \(1\reaumurdeg = 1.25\kelvindeg\). Absolute zero is \(-218.52\reaumurdeg\). The scale survives in some European cheese-making and sugar-cooking thermometers.
+  \item \(T_{\delisledeg}\): Delisle temperature ($\delisledeg$, also written $\delislealt$). The scale is inverted: \(0\delisledeg\) is the steam point and \(150\delisledeg\) is the ice point; \(1\delisledeg = \frac{2}{3}\kelvindeg\). Absolute zero is \(559.73\delisledeg\). Some older calibrations use \(113.5\delisledeg\) at the ice point; use the fixed points stated in the problem.
+\end{itemize}
+\textbf{When to Use:} These scales are historical or trivia material. Convert them to Celsius or kelvin before substituting into any gas law, calorimetry equation, or heat-engine efficiency. R\'eaumur readings still appear in older European recipes and literature; Delisle readings appear in Russian and eighteenth-century sources.
+\end{eqncard}
+
+\begin{eqncard}[special_scales]{Special-Purpose Temperature Scales}
+\begin{align}
+  \text{Gas Mark }(n_{\text{GM}}\ge 1):\quad T_{\celsiusdeg} &= 14n_{\text{GM}} + 121, \qquad T_{\fahrenheitdeg} = 25n_{\text{GM}} + 250 \\
+  \text{Gas Mark inverse:}\quad n_{\text{GM}} &= \frac{T_{\celsiusdeg} - 121}{14} \\
+  \text{Wedgwood:}\quad T_{\celsiusdeg} &= 580.8 + 72.22\,T_{\wedgwooddeg} \\
+  \text{Leiden:}\quad T_{\text{K}} &= T_{\leidendeg} + 20.15 \\
+  \text{Dalton:}\quad T_{\text{Dal}} &= 320.6\ln\left(\frac{T_{\text{K}}}{273.15}\right) \\
+  \text{Planck:}\quad T_{\text{P}} &= \sqrt{\frac{\hbar c^5}{G k_B^2}} \approx \SI{1.416784e32}{\kelvin}
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item \(n_{\text{GM}}\): Gas Mark number (dimensionless). For \(n_{\text{GM}}\ge 1\), each mark adds \(25\fahrenheitdeg = 13.89\kelvindeg\); the common rule \(T_{\celsiusdeg}=14n_{\text{GM}}+121\) is accurate to about \(1\celsiusdeg\). Below mark 1, the markings halve: \(n_{\text{GM}}=1/2\) is \(250\fahrenheitdeg\), \(n_{\text{GM}}=1/4\) is \(225\fahrenheitdeg\). For \(0<n_{\text{GM}}\le 1\),
+  \[
+    T_{\celsiusdeg} = \frac{243 + 25\log_2 n_{\text{GM}}}{1.8}.
+  \]
+  \item \(T_{\wedgwooddeg}\): Wedgwood pyrometric degree ($\wedgwooddeg$). Original scale: \(0\wedgwooddeg\) at \(1077.5\fahrenheitdeg = 580.8\celsiusdeg\) (red heat), with \(1\wedgwooddeg = 130\fahrenheitdeg = 72.22\kelvindeg\). The revised Guyton de Morveau scale used \(0\wedgwooddeg = 269\celsiusdeg\) and \(1\wedgwooddeg = 34.7\kelvindeg\). The original scale ran to \(240\wedgwooddeg\), but its high-temperature extrapolation was inaccurate.
+  \item \(T_{\leidendeg}\): Leiden degree ($\leidendeg$). Used at the Kamerlingh Onnes laboratory for cryogenic work; \(0\leidendeg\) was the boiling point of hydrogen (about \SI{20.15}{\kelvin}) and \(70\leidendeg\) the boiling point of oxygen (about \SI{90.15}{\kelvin}). The exact offset changed between the 1937 and 1955 Leiden scales; \SI{20.15}{\kelvin} is the common convention.
+  \item \(T_{\text{Dal}}\): Dalton reading (daltons). The scale is logarithmic: \(0\) daltons at \SI{273.15}{\kelvin}, \(100\) daltons at \SI{373.15}{\kelvin}, and absolute zero at \(-\infty\). Each increase of \(100\) daltons multiplies the absolute temperature by \(373.15/273.15 \approx 1.366\).
+  \item \(T_{\text{P}}\): Planck temperature. Here \(G\) is the gravitational constant, \(\hbar\) the reduced Planck constant, \(c\) the speed of light, and \(k_B\) the Boltzmann constant. \(1\,T_{\text{P}} \approx \SI{1.416784e32}{\kelvin}\). At \(0\celsiusdeg\), \(T/T_{\text{P}} = 1.9279\times10^{-30}\).
+  \item \textbf{Reverse conversions:} \(T_{\wedgwooddeg}=\left(T_{\celsiusdeg}-580.8\right)/72.22\), \(T_{\leidendeg}=T_{\text{K}}-20.15=T_{\celsiusdeg}+253\), \(T_{\text{K}}=273.15\,e^{T_{\text{Dal}}/320.6}\), and \(T_{\text{K}}=\left(T/T_{\text{P}}\right)T_{\text{P}}\).
+\end{itemize}
+\textbf{When to Use:} Gas Mark for oven settings; Wedgwood for historical pyrometry and pottery/kiln questions; Leiden for old cryogenic literature; Dalton for logarithmic temperature plots and astrophysical order-of-magnitude work; Planck temperature for the early universe and quantum-gravity estimates. None of these should replace kelvin in the gas law, Carnot efficiency, or Stefan--Boltzmann law.
+\end{eqncard}
+
+\begin{gotcha}{Temperature Changes vs. Absolute Temperatures}
+A temperature difference of $1\kelvindeg$ is strictly identical to a temperature difference of $1\celsiusdeg$:
+\[
+  \Delta T (\si{\kelvin}) = \Delta T (\celsiusdeg)
+\]
+However, a temperature difference in Fahrenheit is:
+\[
+  \Delta T (\fahrenheitdeg) = \Delta T (\rankinedeg) = \frac{9}{5}\,\Delta T (\celsiusdeg) = 1.8\,\Delta T (\si{\kelvin})
+\]
+Never add 273.15 when converting a temperature \textit{difference} $\Delta T$! For every non-Celsius scale, convert the two endpoint temperatures separately and subtract; do not apply an absolute-point formula directly to a temperature interval.
+\end{gotcha}
+
+\subsection{The International Temperature Scale of 1990 (ITS-90)}
+\index{ITS-90} \index{international temperature scale} \index{fixed point}
+
+ITS-90 is the internationally agreed practical realization of thermodynamic temperature. It replaced the International Practical Temperature Scale of 1968 (IPTS-68) and defines a temperature \(T_{90}\) by means of specified fixed points and specified interpolation instruments. ITS-90 covers the range from \SI{0.65}{\kelvin} to \SI{1357.77}{\kelvin}; above \SI{1357.77}{\kelvin}, \(T_{90}\) is realized by Planck radiation thermometry extrapolated from the copper fixed point.
+
+\begin{keyconcept}{ITS-90 Is a Calibration Recipe, Not a New Degree Size}
+ITS-90 does not change the size of the kelvin or the Celsius degree. It specifies how a laboratory should realize those units reproducibly. For ordinary competition calculations,
+\[
+  T \approx T_{90},
+  \qquad
+  t_{90} = T_{90} - 273.15,
+\]
+where \(t_{90}\) is the ITS-90 Celsius temperature. The difference \(T - T_{90}\) is usually only a few millikelvins in the ambient range, but it is not exactly zero: the normal boiling point of Vienna Standard Mean Ocean Water (VSMOW) is about \(99.974\celsiusdeg\) on ITS-90, not exactly \(100\celsiusdeg\).
+\end{keyconcept}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Selected ITS-90 Defining Fixed Points}
+  \label{tab:its90_points}
+  \small
+  \begin{tabularx}{\textwidth}{@{} l c c X @{}}
+    \toprule
+    \textbf{Equilibrium State} & \textbf{\(T_{90}\) (K)} & \textbf{\(t_{90}\) (\(\celsiusdeg\))} & \textbf{Notes} \\
+    \midrule
+    Triple point of equilibrium hydrogen & 13.8033 & $-259.3467$ & Low-temperature fixed point. \\
+    Triple point of neon                  & 24.5561 & $-248.5939$ & Cryogenic interpolation point. \\
+    Triple point of oxygen                & 54.3584 & $-218.7916$ & Cryogenic interpolation point. \\
+    Triple point of argon                 & 83.8058 & $-189.3442$ & Cryogenic interpolation point. \\
+    Triple point of mercury               & 234.3156 & $-38.8344$ & Near the mercury thermometer limit. \\
+    Triple point of water                 & 273.16 & $0.01$ & Defines the Celsius offset: \(t_{90}=T_{90}-273.15\). \\
+    Melting point of gallium              & 302.9146 & $29.7646$ & Measured on melting, not freezing. \\
+    Freezing point of indium              & 429.7485 & $156.5985$ & Standard platinum resistance thermometer range. \\
+    Freezing point of tin                 & 505.078 & $231.928$ & Standard platinum resistance thermometer range. \\
+    Freezing point of zinc                & 692.677 & $419.527$ & Standard platinum resistance thermometer range. \\
+    Freezing point of aluminum            & 933.473 & $660.323$ & Standard platinum resistance thermometer range. \\
+    Freezing point of silver              & 1234.93 & $961.78$ & Radiation thermometry begins here. \\
+    Freezing point of gold                & 1337.33 & $1064.18$ & Radiation thermometry range. \\
+    Freezing point of copper              & 1357.77 & $1084.62$ & Upper limit of the defined ITS-90 range. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{gotcha}{ITS-90 Does Not Make \(100\celsiusdeg\) Exact}
+The ice point is \(0\celsiusdeg = 273.15\kelvindeg\) by definition, but the water triple point is \(0.01\celsiusdeg = 273.16\kelvindeg\). These are different states. Under ITS-90, ordinary boiling water at one atmosphere reads about \(99.974\celsiusdeg\), not \(100.000\celsiusdeg\). Use \(100\celsiusdeg\) for textbook two-point calibrations, but do not quote it as an exact ITS-90 fixed point.
+\end{gotcha}
+
+\subsection{Obscure Early Laboratory Scales}
+\index{Amontons scale} \index{Florentine thermometer} \index{Cimento scale} \index{Hauksbee scale} \index{Royal Society scale} \index{Fowler scale} \index{Du Crest scale} \index{De Luc scale} \index{Murray scale}
+
+Before the nineteenth century, most thermometers were calibrated by their makers rather than by an international standard. The following scales are representative of that culture: their fixed points and interpolation coefficients are reconstructed from surviving instruments and contemporary charts. They are useful for historical questions but should not be treated as precise modern scales.
+
+These scales fall into three instrument families: Amontons's constant-volume air thermometer; the Florentine sealed alcohol thermometers with maker-specific graduations; and the inverted Hauksbee/Royal Society liquid-in-glass standards. Because the fluids and glass differed, equal degree intervals on different instruments are not equal thermodynamic intervals. The conversions below are linear fits through the reconstructed ice and steam readings and are reliable only near those calibration points.
+
+\clearpage
+\begin{table}[H]
+  \centering
+  \caption{Obscure Early Temperature Scales I: Air Thermometers and Royal Society Instruments}
+  \label{tab:obscure_scales_a}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} l l c X @{}}
+    \toprule
+    \textbf{Scale (Symbol)} & \textbf{Proponent / Era} & \textbf{Ice / Steam} & \textbf{Conversion to $\celsiusdeg$ and Notes} \\
+    \midrule
+    \textbf{Amontons} ($^{\circ}$Am) & G.~Amontons, 1703 & 51.5 / 73 & $T_{\celsiusdeg}=4.651\left(T_{\text{Am}}-51.5\right)$; zero at his air-thermometer absolute zero, about $-239.5\celsiusdeg$ (roughly $33\kelvindeg$ above true zero). \\
+    \textbf{Florentine} ($^{\circ}$Cim) & Accademia del Cimento, c.~1654--1667 & 13.5 / 80 & $T_{\celsiusdeg}=1.504\left(T_{\text{Cim}}-13.5\right)$; one common 80-degree calibration. Several Florentine graduations existed; zero is about $-20.3\celsiusdeg$. \\
+    \textbf{Hauksbee} ($^{\circ}$H) & F.~Hauksbee, c.~1700 & 78 / $-172$ & $T_{\celsiusdeg}=\left(78-T_{\text{H}}\right)/2.5$; inverted early Royal Society--style scale. Higher numbers mean colder; zero is about $31.2\celsiusdeg$. \\
+    \textbf{Royal Society} ($^{\circ}$RS) & Royal Society, early 1700s & 78.66 / $-169.74$ & $T_{\celsiusdeg}=\left(78.66-T_{\text{RS}}\right)/2.484$; close to the Hauksbee calibration. Inverted, with zero near $31.7\celsiusdeg$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Obscure Early Temperature Scales II: Later Reconstructions}
+  \label{tab:obscure_scales_b}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} l l c X @{}}
+    \toprule
+    \textbf{Scale (Symbol)} & \textbf{Proponent / Era} & \textbf{Ice / Steam} & \textbf{Conversion to $\celsiusdeg$ and Notes} \\
+    \midrule
+    \textbf{Fowler} ($^{\circ}$Fow) & Fowler, 18th century & $-34$ / 247.1 & $T_{\celsiusdeg}=\left(T_{\text{Fow}}+34\right)/2.811$; zero near $12.1\celsiusdeg$. \\
+    \textbf{Du Crest} ($^{\circ}$DC) & J.-B.~Micheli du Crest, 1740s & $-17.10$ / 100 & $T_{\celsiusdeg}=\left(T_{\text{DC}}+17.10\right)/1.171$; zero near $14.6\celsiusdeg$, approximately Earth's mean surface temperature. \\
+    \textbf{De Luc} ($^{\circ}$DL) & J.-A.~Deluc, late 1700s & 0 / 78.75 & $T_{\celsiusdeg}=1.270\,T_{\text{DL}}$; R\'eaumur-like 80-degree span; steam reading 78.75. \\
+    \textbf{Murray} ($^{\circ}$M) & Murray, 18th--19th century & 99 / 347 & $T_{\celsiusdeg}=\left(T_{\text{M}}-99\right)/2.48$; zero near $-39.9\celsiusdeg$. \\
+    \bottomrule
+  \end{tabularx}
+
+  \par\smallskip
+  \parbox{\textwidth}{\footnotesize These coefficients are linearized reconstructions; the ice and steam readings correspond to \(0\celsiusdeg\) and \(100\celsiusdeg\). Early thermometers were not standardized, and historical readings can differ by several degrees. Use them only for historical questions or when a problem explicitly supplies the scale and its fixed points.}
+\end{table}
+
+Reverse conversions follow by inverting the same linear relations: \(T_{\text{Am}}=51.5+0.215\,T_{\celsiusdeg}\), \(T_{\text{Cim}}=13.5+0.665\,T_{\celsiusdeg}\), \(T_{\text{H}}=78-2.5\,T_{\celsiusdeg}\), \(T_{\text{RS}}=78.66-2.484\,T_{\celsiusdeg}\), \(T_{\text{Fow}}=2.811\,T_{\celsiusdeg}-34\), \(T_{\text{DC}}=1.171\,T_{\celsiusdeg}-17.10\), \(T_{\text{DL}}=0.787\,T_{\celsiusdeg}\), and \(T_{\text{M}}=99+2.48\,T_{\celsiusdeg}\).
+
+\subsection{Worked Conversions and Competition Traps}
+
+\begin{example}[temp_delisle]{An Inverted Delisle Thermometer}
+\textbf{Problem:} A vintage Russian thermometer reads \(T_{\delisledeg}=90.0\delisledeg\). Convert this temperature to \(\celsiusdeg\), \(\fahrenheitdeg\), and \(\kelvindeg\).
+
+\textbf{Solution:}
+\begin{enumerate}
+  \item Delisle is inverted, so use \(T_{\celsiusdeg}=\frac{2}{3}\left(150-T_{\delisledeg}\right)\):
+  \[
+    T_{\celsiusdeg}=\frac{2}{3}\left(150-90.0\right)=40.0\celsiusdeg.
+  \]
+  \item Convert Celsius to Fahrenheit:
+  \[
+    T_{\fahrenheitdeg}=\frac{9}{5}\left(40.0\right)+32=104\fahrenheitdeg.
+  \]
+  \item Convert Celsius to kelvin:
+  \[
+    T_{\text{K}}=40.0+273.15=313.15\kelvindeg.
+  \]
+  \item Check: \(40\celsiusdeg\) corresponds to \(32\reaumurdeg\), \(28.5\romerdeg\), and \(13.2\newtondeg\), so the result is consistent with the historical comparison values.
+\end{enumerate}
+\end{example}
+
+\begin{example}[temp_gasmark]{Gas Mark Versus Fahrenheit}
+\textbf{Problem:} A British recipe specifies Gas Mark 6. A separate American recipe specifies \(400\fahrenheitdeg\). Are these the same oven temperature? Report the temperature in \(\celsiusdeg\) and \(\kelvindeg\).
+
+\textbf{Solution:}
+\begin{enumerate}
+  \item Convert Gas Mark to Fahrenheit:
+  \[
+    T_{\fahrenheitdeg}=25(6)+250=400\fahrenheitdeg.
+  \]
+  The two recipes specify the same oven temperature.
+  \item Convert Fahrenheit to Celsius:
+  \[
+    T_{\celsiusdeg}=\frac{5}{9}\left(400-32\right)=204.4\celsiusdeg.
+  \]
+  The common rule \(T_{\celsiusdeg}=14(6)+121=205\celsiusdeg\) agrees within rounding.
+  \item Convert Celsius to kelvin:
+  \[
+    T_{\text{K}}=204.4+273.15=477.6\kelvindeg.
+  \]
+\end{enumerate}
+\end{example}
+
+\begin{example}[temp_dalton]{Logarithmic and Planck Scales}
+\textbf{Problem:} Lead melts at \(T_{\text{K}}=600.61\kelvindeg\). Express this temperature in daltons and in Planck-temperature units.
+
+\textbf{Solution:}
+\begin{enumerate}
+  \item Dalton:
+  \[
+    T_{\text{Dal}}=320.6\ln\left(\frac{600.61}{273.15}\right)
+    =320.6\ln(2.1988)\approx 252.6\text{ daltons}.
+  \]
+  \item Planck units:
+  \[
+    \frac{T}{T_{\text{P}}}=\frac{600.61}{1.416784\times10^{32}}
+    \approx 4.24\times10^{-30}.
+  \]
+  \item Interpretation: the Dalton scale compresses a wide temperature range logarithmically; the Planck temperature is a natural unit, not a practical thermometer reading.
+\end{enumerate}
+\end{example}
+
+\begin{gotcha}{The Rankine Symbol Is Ambiguous}
+In older literature, the symbol $\rankinedeg$ may mean Rankine, R\o mer, or R\'eaumur. Use $\rankinedeg$ only for Rankine; write $\romerdeg$ for R\o mer and $\reaumurdeg$ (or $\reaumuralt$) for R\'eaumur. Likewise, the symbol $\delislealt$ can mean Delisle, while ``D'' or ``dalton'' can mean the Dalton scale; spell out ``daltons'' for Dalton. Ambiguous symbols are a common source of wrong answers in historical-scale questions.
+\end{gotcha}
+
+\begin{gotcha}{Never Apply Offsets to Temperature Differences}
+The interval rules are
+\[
+  \Delta T_{\text{K}}=\Delta T_{\celsiusdeg},
+  \qquad
+  \Delta T_{\fahrenheitdeg}=\Delta T_{\rankinedeg}
+  =\frac{9}{5}\Delta T_{\celsiusdeg}.
+\]
+For every other scale, convert the two endpoint temperatures separately and subtract:
+\[
+  \Delta T_{\text{K}}=T_{\text{K,2}}-T_{\text{K,1}}.
+\]
+Do not plug \(\Delta T\) into an offset formula. In particular, \(1\delisledeg = \frac{2}{3}\kelvindeg\) but the sign is reversed, and \(1\wedgwooddeg = 72.22\kelvindeg\).
+\end{gotcha}
+
+\begin{gotcha}{Historical Scales Are Not Thermodynamic Scales}
+Old scales were linear in the expansion of a particular liquid or solid, not in thermodynamic temperature. Their conversions are exact only at their defining fixed points, and different instruments disagree between those points. Never substitute a Newton, R\'eaumur, Wedgwood, or Dalton reading directly into \(PV=nRT\), \(\eta=1-T_C/T_H\), or \(E=\sigma T^4\) until you have converted it to kelvin. Historical-scale conversions are for indexing and trivia; thermodynamic calculations require absolute temperature.
+\end{gotcha}
+
+\section{Heat-Related Units \& Energy Equivalents}
+\index{heat units} \index{BTU} \index{calorie}
+In metric-compliant competitions, answers must be reported in SI units. However, tests frequently demand conversion from legacy or engineering units:
+
+\begin{table}[H]
+  \centering
+  \caption{Fundamental Heat and Energy Unit Equivalences}
+  \label{tab:heat_units}
+  \small
+  \begin{tabularx}{\textwidth}{@{} l l X @{}}
+    \toprule
+    \textbf{Unit Name} & \textbf{SI Equivalent} & \textbf{Physical Definition / Standard Context} \\
+    \midrule
+    \textbf{Joule (\si{\joule})} & $\SI{1.0}{\newton\metre} = \SI{1}{\kilogram\metre\squared\per\second\squared}$ & Coherent SI unit of energy, work, and heat transfer. \\
+    \textbf{Calorie (thermochemical, cal)} & $\SI{4.184}{\joule}$ & Exactly defined energy standard; historically heat to raise $\SI{1}{\gram}$ $\text{H}_2\text{O}$ by $1\celsiusdeg$. \\
+    \textbf{Calorie (IT standard, $\text{cal}_{\text{IT}}$)} & $\SI{4.1868}{\joule}$ & International Table calorie, established for steam properties. \\
+    \textbf{Dietary Calorie ($\text{Cal} = \text{kcal}$)} & $\SI{4184}{\joule} = \SI{4.184}{\kilo\joule}$ & 1 food Calorie $= 1000$ physics calories. \\
+    \textbf{British Thermal Unit ($\text{BTU}_{\text{IT}}$)} & $\SI{1055.056}{\joule} \approx \SI{1.055}{\kilo\joule}$ & Heat required to raise the temperature of $\SI{1}{\text{lb}}$ water by $1\fahrenheitdeg$. \\
+    \textbf{Therm} & $\SI{100000}{\text{BTU}} \approx \SI{105.5}{\mega\joule}$ & Commercial natural gas utility billing unit. \\
+    \textbf{Electron-volt (\si{\electronvolt})} & $\SI{1.602176634e-19}{\joule}$ & Work done moving elementary charge $e$ across $\SI{1}{\volt}$ potential. \\
+    \textbf{Kilowatt-hour (\si{\kilo\watt\hour})} & $\SI{3.6e6}{\joule} = \SI{3.6}{\mega\joule}$ & Energy delivered at constant power of $\SI{1000}{\watt}$ for $\SI{3600}{\second}$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+

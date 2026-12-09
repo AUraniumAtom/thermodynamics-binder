@@ -1,0 +1,90 @@
+% ==============================================================================
+% APPENDIX: ULTRA-DENSE QUICK EQUATION SHEET (2-PAGE FLIP)
+% ==============================================================================
+\chapter{Two-Page Quick Equation Sheet}
+\label{app:quick_sheet}
+
+\begin{multicols}{2}
+\small
+
+\subsection*{1. Temperature \& Conversions}
+$T_K = T_{\celsiusdeg} + 273.15$\\
+$T_{\celsiusdeg} = \frac{5}{9}(T_{\fahrenheitdeg} - 32)$\\
+$T_{\fahrenheitdeg} = \frac{9}{5}T_{\celsiusdeg} + 32$\\
+$T_{\rankinedeg} = T_{\fahrenheitdeg} + 459.67 = 1.8 T_K$\\
+$\Delta T (\kelvindeg) = \Delta T (\celsiusdeg) = \frac{5}{9}\Delta T (\fahrenheitdeg)$
+
+\subsection*{2. Phase Change \& Calorimetry}
+Sensible: $Q = mc\Delta T = nc_m \Delta T$\\
+Latent: $Q = \pm mL_f \quad \text{or} \quad \pm mL_v$\\
+Isolated: $\sum Q_{\text{in}} + \sum Q_{\text{out}} = 0$\\
+Water constants:\\
+$c_{\text{ice}} = \SI{2.09}{\joule\per\gram\per\celsiusdeg}, c_{\text{water}} = \SI{4.184}{\joule\per\gram\per\celsiusdeg}$\\
+$c_{\text{steam}} = \SI{2.08}{\joule\per\gram\per\celsiusdeg}$\\
+$L_f = \SI{334}{\joule\per\gram}, L_v = \SI{2260}{\joule\per\gram}$
+
+\subsection*{3. Ideal \& Real Gas Laws}
+$PV = nRT = N k_B T = m R_{\text{spec}} T$\\
+$P = \rho R_{\text{spec}} T \quad (R_{\text{air}} = \SI{287.05}{\joule\per\kilogram\per\kelvin})$\\
+Boyle: $P_1 V_1 = P_2 V_2$\\
+Charles: $V_1 / T_1 = V_2 / T_2$\\
+Gay-Lussac: $P_1 / T_1 = P_2 / T_2$\\
+Combined: $\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$\\
+Dalton: $P_{\text{tot}} = \sum P_i = P_{\text{tot}}\sum x_i$\\
+Compressibility: $Z = \frac{Pv}{RT}$\\
+van der Waals:\\
+$\left(P + \frac{an^2}{V^2}\right)(V - nb) = nRT$\\
+$a = \frac{27 R^2 T_c^2}{64 P_c}, \quad b = \frac{R T_c}{8 P_c}, \quad Z_c = 0.375$
+
+\subsection*{4. Heat Transfer}
+\textbf{Conduction (Fourier):}\\
+$\dot{Q} = -kA\frac{dT}{dx} \to \frac{kA\Delta T}{L} = \frac{\Delta T}{R_{\text{cond}}}$\\
+$R_{\text{cond}} = \frac{L}{kA}, \quad R_{\text{cyl}} = \frac{\ln(r_2/r_1)}{2\pi k L}$\\
+$R_{\text{series}} = \sum R_i, \quad \frac{1}{R_{\text{parallel}}} = \sum \frac{1}{R_i}$\\[2pt]
+\textbf{Convection (Newton):}\\
+$\dot{Q} = hA(T_s - T_\infty) = \frac{\Delta T}{R_{\text{conv}}}$\\
+$R_{\text{conv}} = \frac{1}{hA}$\\
+Transient: $T(t) = T_\infty + (T_0 - T_\infty)e^{-t/\tau}$\\
+$\tau = \frac{mc}{hA} = R_{\text{th}}C_{\text{th}}$\\[2pt]
+\textbf{Radiation (Stefan-Boltzmann):}\\
+$M = \varepsilon \sigma T^4 \quad (\sigma = \SI{5.67e-8}{\watt\per\metre\squared\per\kelvin\tothe{4}})$\\
+$\dot{Q}_{\text{net}} = \varepsilon \sigma A (T_1^4 - T_2^4)$\\
+Wien: $\lambda_{\max}T = \SI{2.898e-3}{\metre\kelvin}$\\
+Kirchhoff: $\alpha(\lambda, T) = \varepsilon(\lambda, T)$
+
+\subsection*{5. Processes \& First Law}
+$\Delta U = Q - W \quad (\text{Physics: } W = \text{done BY})$\\
+$W = \int P\,dV$ (quasi-static)\\
+Ideal gas: $\Delta U = n C_v \Delta T$\\
+Enthalpy: $H = U + PV \to \Delta H = n C_p \Delta T$\\
+$C_p - C_v = R$ (molar); total: $C_{p,\text{tot}} - C_{v,\text{tot}} = nR$\\
+$\gamma = C_p / C_v$: Mono: $5/3$; Dia: $7/5$; Poly: model-dependent (often $\sim 4/3$)\\[2pt]
+\textbf{Process Formulas:}\\
+Isobaric: $W = P\Delta V = nR\Delta T, Q = nC_p\Delta T$\\
+Isochoric: $W = 0, Q = \Delta U = nC_v\Delta T$\\
+Isothermal (ideal gas, quasi-static): $\Delta U = 0, Q = W = nRT\ln\left(\frac{V_2}{V_1}\right)$\\
+Reversible adiabatic ideal gas, constant $\gamma$ ($Q=0$):\\
+$PV^\gamma = C, \quad TV^{\gamma-1} = C, \quad T^\gamma P^{1-\gamma} = C$\\
+$W = -\Delta U = \frac{P_1 V_1 - P_2 V_2}{\gamma - 1} = \frac{nR(T_1 - T_2)}{\gamma - 1}$\\
+Polytropic ($PV^\nu = C$):\\
+$W = \frac{P_1 V_1 - P_2 V_2}{\nu - 1} \quad (\nu \neq 1)$
+
+\subsection*{6. Cycles \& Efficiency}
+$\eta = \frac{W_{\text{net}}}{Q_H} = 1 - \frac{Q_C}{Q_H}$\\
+Carnot: $\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H}$\\
+Refrigerator: $\text{COP}_R = \frac{Q_C}{W_{\text{in}}} \to \frac{T_C}{T_H - T_C}$\\
+Heat Pump: $\text{COP}_{HP} = \frac{Q_H}{W_{\text{in}}} = \text{COP}_R + 1 \to \frac{T_H}{T_H - T_C}$\\
+Otto: $\eta = 1 - r^{1-\gamma} \quad (r = V_1/V_2)$\\
+Brayton: $\eta = 1 - r_p^{(1-\gamma)/\gamma} \quad (r_p = P_2/P_1)$
+
+\subsection*{7. Entropy \& State/Nat Formulas}
+$dS = \frac{\delta Q_{\text{rev}}}{T}, \quad \oint \frac{\delta Q}{T} \le 0$\\
+Ideal gas $\Delta S$:\\
+$\Delta S = nC_v\ln\left(\frac{T_2}{T_1}\right) + nR\ln\left(\frac{V_2}{V_1}\right)$\\
+$\Delta S = nC_p\ln\left(\frac{T_2}{T_1}\right) - nR\ln\left(\frac{P_2}{P_1}\right)$\\
+Statistical: $S = k_B \ln \Omega$\\
+Gibbs: $G = H - TS, \quad F = U - TS$\\
+Phase Rule: $F = C - P + 2$
+
+\end{multicols}
+

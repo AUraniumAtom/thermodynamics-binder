@@ -1,0 +1,49 @@
+% ==============================================================================
+% CHAPTER 11: DATA TABLES & REFERENCE CHARTS
+% ==============================================================================
+\chapter{Reference Data Tables \& Constants}
+\label{chap:tables}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fundamental Physical and Thermodynamic Constants}
+  \label{tab:constants}
+  \begin{tabularx}{\textwidth}{@{} l c l X @{}}
+    \toprule
+    \textbf{Constant Name} & \textbf{Symbol} & \textbf{Accepted Value} & \textbf{SI Units} \\
+    \midrule
+    \textbf{Universal Gas Constant}      & $R$       & $8.314462618$               & \si{\joule\per\mole\per\kelvin} \\
+    \textbf{Boltzmann Constant}          & $k_B$     & $1.380649 \times 10^{-23}$   & \si{\joule\per\kelvin} \\
+    \textbf{Avogadro's Number}           & $N_A$     & $6.02214076 \times 10^{23}$  & \si{\per\mole} \\
+    \textbf{Stefan-Boltzmann Constant}   & $\sigma$  & $5.670374419 \times 10^{-8}$ & \si{\watt\per\metre\squared\per\kelvin\tothe{4}} \\
+    \textbf{Planck's Constant}           & $h$       & $6.62607015 \times 10^{-34}$  & \si{\joule\second} \\
+    \textbf{Speed of Light in Vacuum}    & $c$       & $299792458$                 & \si{\metre\per\second} \\
+    \textbf{Standard Atmosphere}         & $1\text{ atm}$ & $101325$               & \si{\pascal} \\
+    \textbf{Standard Temperature \& $P$} & STP       & $T = 273.15\text{ K}, P = 10^5$ & \si{\kelvin}, \si{\pascal} (IUPAC) \\
+    \textbf{Triple Point of Pure Water}  & $T_t, P_t$& $273.16\text{ K}, 611.657$  & \si{\kelvin}, \si{\pascal} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thermal Properties of Common Engineering Materials (at $20\celsiusdeg, 1\text{ atm}$)}
+  \label{tab:mat_properties}
+  \begin{tabularx}{\textwidth}{@{} l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}c @{}}
+    \toprule
+    \textbf{Substance} & \textbf{Density $\rho$ (\si{\kilogram\per\metre\cubed})} & \textbf{Specific Heat $c$ (\si{\joule\per\kilogram\per\kelvin})} & \textbf{Thermal Cond. $k$ (\si{\watt\per\metre\per\kelvin})} & \textbf{Emissivity $\varepsilon$} \\
+    \midrule
+    \textbf{Copper} (pure)       & $8960$ & $385$  & $401$   & $0.03$ (polished) \\
+    \textbf{Aluminum}            & $2700$ & $903$  & $237$   & $0.05$ (polished) \\
+    \textbf{Iron / Carbon Steel} & $7870$ & $449$  & $50.2$  & $0.21$ \\
+    \textbf{Lead}                & $11340$& $128$  & $35.3$  & $0.28$ \\
+    \textbf{Pure Water} (liquid) & $998$  & $4184$ & $0.598$ & $0.96$ \\
+    \textbf{Ice} ($0\celsiusdeg$)& $917$  & $2090$ & $2.22$  & $0.97$ \\
+    \textbf{Steam} ($100\celsiusdeg$) & $0.597$ & $2080$ ($c_p$) & $0.0248$ & --- \\
+    \textbf{Dry Air} (gas)       & $1.204$& $1005$ ($c_p$) & $0.0257$ & --- \\
+    \textbf{Fiberglass}          & $32$   & $835$  & $0.038$ & $0.90$ \\
+    \textbf{Window Glass}        & $2500$ & $840$  & $0.80$  & $0.94$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+

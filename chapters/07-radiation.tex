@@ -1,0 +1,82 @@
+% ==============================================================================
+% CHAPTER 7: RADIATION & BLACKBODY PHYSICS
+% ==============================================================================
+\chapter{Radiation \& Blackbody Physics (State/National)}
+\label{chap:radiation}
+
+Thermal radiation is the electromagnetic emission emitted by all matter having a temperature above absolute zero ($T > 0\kelvindeg$), originating from molecular vibrational and rotational transitions.
+
+\section{The Blackbody Idealization \& Spectral Radiation}
+\index{blackbody} \index{Planck's Law} \index{Wien's Law}
+A \textbf{blackbody} is an idealized physical body that:
+\begin{enumerate}[noitemsep]
+  \item Absorbs 100\% of all incident radiation regardless of wavelength or direction ($\alpha = 1, \rho = 0, \tau = 0$).
+  \item At any given temperature and wavelength, emits the maximum theoretical radiative energy possible.
+  \item Is a diffuse emitter (emits isotropically in all directions).
+\end{enumerate}
+
+\begin{eqncard}[planck_wien]{Planck's Spectral Distribution \& Wien's Displacement Law}
+\begin{align}
+  \text{Planck's Spectral Distribution:}\quad E_{b\lambda}(\lambda, T) &= \frac{2\pi h c^2}{\lambda^5 \left[\exp\left(\frac{hc}{\lambda k_B T}\right) - 1\right]} \\
+  \text{Wien's Displacement Law:}\quad \lambda_{\max} T &= b = \SI{2.897771955e-3}{\metre\kelvin}
+\end{align}
+\tcblower
+\textbf{Variables \& Fundamental Physical Constants:}
+\begin{itemize}[noitemsep]
+  \item $h$: Planck's constant $= \SI{6.62607015e-34}{\joule\second}$.
+  \item $c$: Speed of light in vacuum $= \SI{2.99792458e8}{\metre\per\second}$.
+  \item $k_B$: Boltzmann constant $= \SI{1.380649e-23}{\joule\per\kelvin}$.
+  \item $\lambda_{\max}$: Peak wavelength at which spectral emissive power is maximized (\si{\metre}).
+  \item $b$: Wien's displacement constant $\approx \SI{2.898e-3}{\metre\kelvin} = \SI{2898}{\micro\metre\kelvin}$.
+\end{itemize}
+\textbf{Key Phenomenon:} As temperature increases, the peak emission shifts to shorter wavelengths (higher frequencies and photon energies). The Sun ($T \approx \SI{5800}{\kelvin}$) peaks in the visible green spectrum ($\sim \SI{500}{\nano\metre}$); the human body ($T \approx \SI{310}{\kelvin}$) peaks in the infrared ($\sim \SI{9.3}{\micro\metre}$).
+\end{eqncard}
+
+\section{The Stefan-Boltzmann Law \& Radiant Exitance}
+\index{Stefan-Boltzmann} \index{radiant exitance} \index{emissivity}
+
+Integrating Planck's law across all wavelengths ($\lambda = 0 \to \infty$) yields total emissive power:
+
+\begin{eqncard}[stefan_boltzmann]{The Stefan-Boltzmann Law}
+\begin{align}
+  \text{Blackbody Radiant Exitance:}\quad M_b &= \sigma T^4 \\
+  \text{Real Surface (Gray Body):}\quad M &= \varepsilon \sigma T^4 \\
+  \text{Net Radiative Exchange:}\quad \dot{Q}_{\text{net}} &= \varepsilon \sigma A (T_s^4 - T_{\text{surr}}^4)
+\end{align}
+\tcblower
+\textbf{Variables \& Constants:}
+\begin{itemize}[noitemsep]
+  \item $M$: Radiant exitance / total emissive power (\si{\watt\per\metre\squared}).
+  \item $\sigma$: Stefan-Boltzmann constant:
+  \[
+    \sigma = \frac{2\pi^5 k_B^4}{15 c^2 h^3} = \SI{5.670374419e-8}{\watt\per\metre\squared\per\kelvin\tothe{4}}
+  \]
+  \textit{Mnemonic for $\sigma$:} ``5, 6, 7, 8'' $\to 5.67 \times 10^{-8}$.
+  \item $\varepsilon$: Surface emissivity ($0 \le \varepsilon \le 1$). Dimensionless measure of emission efficiency compared to an ideal blackbody ($\varepsilon = 1$).
+  \item $T$: Absolute temperature in \textbf{Kelvin} (Mandatory!).
+\end{itemize}
+\end{eqncard}
+
+\begin{gotcha}{The Fourth-Power Temperature Trap!}
+Because radiation scales as $T^4$, small temperature increases cause explosive increases in radiative heat transfer. Furthermore, you \textbf{CANNOT} factor $\Delta T$:
+\[
+  T_1^4 - T_2^4 \neq (T_1 - T_2)^4 !
+\]
+Example: For $T_1 = 400\kelvindeg$ and $T_2 = 300\kelvindeg$:
+\[
+  400^4 - 300^4 = 2.56 \times 10^{10} - 0.81 \times 10^{10} = 1.75 \times 10^{10}\kelvindeg^4
+\]
+Whereas $(400 - 300)^4 = 100^4 = 1.0 \times 10^8\kelvindeg^4$ (off by a factor of 175!).
+\end{gotcha}
+
+\section{Kirchhoff's Law \& The Ultraviolet Catastrophe}
+\index{Kirchhoff's radiation law} \index{ultraviolet catastrophe}
+\begin{itemize}
+  \item \textbf{Kirchhoff's Law of Thermal Radiation:} For an arbitrary body in thermal equilibrium with its radiation enclosure, monochromatic emissivity equals monochromatic absorptivity: $\varepsilon_\lambda(T) = \alpha_\lambda(T)$. A good emitter is necessarily a good absorber!
+  \item \textbf{The Ultraviolet Catastrophe:} Classical Rayleigh-Jeans theory modeled cavity standing waves using equipartition of energy, yielding:
+  \[
+    E_{b\lambda}(\lambda, T) = \frac{2\pi c k_B T}{\lambda^4}
+  \]
+  As $\lambda \to 0$ (ultraviolet), classical emissive power approaches $\infty$, predicting infinite energy output! Max Planck resolved this crisis in 1900 by postulating that energy is emitted in discrete quanta: $E = nh\nu$, launching quantum mechanics.
+\end{itemize}
+

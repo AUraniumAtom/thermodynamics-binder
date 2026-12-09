@@ -1,0 +1,136 @@
+% ==============================================================================
+% CHAPTER 6: THERMODYNAMIC CYCLES & ENGINES
+% ==============================================================================
+\chapter{Thermodynamic Cycles \& Heat Engines}
+\label{chap:cycles}
+
+A \textbf{thermodynamic cycle} is a continuous sequence of processes that returns the working fluid to its identical initial thermodynamic state. Because $\Delta U_{\text{cycle}} \equiv 0$, the net work output equals the net heat added:
+\[
+  W_{\text{net}} = \oint P\,dV = Q_{\text{net}} = Q_H - Q_C
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % Heat Engine (left)
+    \draw[thick, fill=red!15] (0,3.5) rectangle (3,4.5) node[pos=0.5, font=\bfseries] {Hot Res. ($T_H$)};
+    \draw[thick, fill=blue!15] (0,0) rectangle (3,1.0) node[pos=0.5, font=\bfseries] {Cold Res. ($T_C$)};
+    \draw[thick, fill=gray!10] (1.5,2.25) circle (0.65) node[font=\bfseries] {Engine};
+    \draw[-{Stealth[length=3mm]}, thick] (1.5,3.5) -- (1.5,2.9) node[midway, right, font=\small] {$Q_H$};
+    \draw[-{Stealth[length=3mm]}, thick] (1.5,1.6) -- (1.5,1.0) node[midway, right, font=\small] {$Q_C$};
+    \draw[-{Stealth[length=3mm]}, thick] (2.15,2.25) -- (3.5,2.25) node[midway, above, font=\small] {$W_{\text{net}}$};
+    \node[below, font=\bfseries] at (1.5,-0.2) {(a) Heat Engine};
+
+    % Refrigerator / Heat Pump (right)
+    \draw[thick, fill=red!15] (7,3.5) rectangle (10,4.5) node[pos=0.5, font=\bfseries] {Hot Space ($T_H$)};
+    \draw[thick, fill=blue!15] (7,0) rectangle (10,1.0) node[pos=0.5, font=\bfseries] {Cold Space ($T_C$)};
+    \draw[thick, fill=gray!10] (8.5,2.25) circle (0.65) node[font=\footnotesize\bfseries, align=center] {Refrig./\\Heat Pump};
+    \draw[-{Stealth[length=3mm]}, thick] (8.5,2.9) -- (8.5,3.5) node[midway, right, font=\small] {$Q_H$};
+    \draw[-{Stealth[length=3mm]}, thick] (8.5,1.0) -- (8.5,1.6) node[midway, right, font=\small] {$Q_C$};
+    \draw[-{Stealth[length=3mm]}, thick] (6.0,2.25) -- (7.85,2.25) node[midway, above, font=\small] {$W_{\text{in}}$};
+    \node[below, font=\bfseries] at (8.5,-0.2) {(b) Refrigerator / Heat Pump};
+  \end{tikzpicture}
+  \caption{Energy flow diagrams for forward cycles (heat engines) and reverse cycles (refrigerators/heat pumps).}
+  \label{fig:engine_block}
+\end{figure}
+
+\section{Thermal Efficiency \& Coefficient of Performance (COP)}
+\index{efficiency} \index{COP}
+
+\begin{eqncard}[efficiency_cop]{Thermal Efficiency and Performance Coefficients}
+\begin{align}
+  \text{Thermal Efficiency (Engine):}\quad \eta &\equiv \frac{W_{\text{net}}}{Q_H} = \frac{Q_H - Q_C}{Q_H} = 1 - \frac{Q_C}{Q_H} \\
+  \text{COP (Refrigerator):}\quad \text{COP}_R &\equiv \frac{\text{Desired Output}}{\text{Required Input}} = \frac{Q_C}{W_{\text{net, in}}} = \frac{Q_C}{Q_H - Q_C} \\
+  \text{COP (Heat Pump):}\quad \text{COP}_{HP} &\equiv \frac{Q_H}{W_{\text{net, in}}} = \frac{Q_H}{Q_H - Q_C} = \text{COP}_R + 1
+\end{align}
+\tcblower
+\textbf{Key Identity:} A heat pump operating between two identical reservoirs always has a COP exactly 1 unit greater than the corresponding refrigerator:
+\[
+  \text{COP}_{HP} = \text{COP}_R + 1
+\]
+\end{eqncard}
+
+\section{The Carnot Cycle}
+\index{Carnot cycle} \index{Carnot efficiency}
+The Carnot cycle is the theoretical gold standard of thermodynamic reversibility, executed in four steps:
+\begin{enumerate}[noitemsep]
+  \item $1 \to 2$: Reversible isothermal expansion at $T_H$ ($Q_{\text{in}} = Q_H = nRT_H \ln(V_2/V_1)$).
+  \item $2 \to 3$: Reversible adiabatic expansion from $T_H$ down to $T_C$ ($Q = 0$).
+  \item $3 \to 4$: Reversible isothermal compression at $T_C$ ($Q_{\text{out}} = Q_C = nRT_C \ln(V_3/V_4)$).
+  \item $4 \to 1$: Reversible adiabatic compression from $T_C$ back to $T_H$ ($Q = 0$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % P-V
+    \draw[-{Stealth[length=2.5mm]}, thick] (0,0) -- (4.5,0) node[right, font=\small\bfseries] {$V$};
+    \draw[-{Stealth[length=2.5mm]}, thick] (0,0) -- (0,4) node[above, font=\small\bfseries] {$P$};
+    \coordinate (C1) at (1.0, 3.5);
+    \coordinate (C2) at (2.4, 2.7);
+    \coordinate (C3) at (3.8, 1.0);
+    \coordinate (C4) at (1.9, 1.4);
+    \draw[thick, red!80!black] (C1) to[out=-20, in=155] (C2) node[midway, above, font=\scriptsize] {$T_H$};
+    \draw[thick, purple!80!black] (C2) to[out=-40, in=140] (C3);
+    \draw[thick, blue!80!black] (C3) to[out=170, in=-20] (C4) node[midway, below, font=\scriptsize] {$T_C$};
+    \draw[thick, purple!80!black] (C4) to[out=135, in=-55] (C1);
+    \node at (2.3,2.0) [font=\small\bfseries] {Carnot};
+    \node[below, font=\bfseries] at (2.2,-0.2) {(a) $P$-$V$ Diagram};
+
+    % T-S
+    \begin{scope}[shift={(6.5,0)}]
+      \draw[-{Stealth[length=2.5mm]}, thick] (0,0) -- (4.5,0) node[right, font=\small\bfseries] {$S$};
+      \draw[-{Stealth[length=2.5mm]}, thick] (0,0) -- (0,4) node[above, font=\small\bfseries] {$T$};
+      \coordinate (T1) at (1.2, 3.2);
+      \coordinate (T2) at (3.4, 3.2);
+      \coordinate (T3) at (3.4, 1.2);
+      \coordinate (T4) at (1.2, 1.2);
+      \draw[very thick, fill=blue!10] (T1) -- (T2) node[midway, above, font=\small] {$T_H$}
+        -- (T3) node[midway, right, font=\small] {$S_2$}
+        -- (T4) node[midway, below, font=\small] {$T_C$}
+        -- (T1) node[midway, left, font=\small] {$S_1$} -- cycle;
+      \node at (2.3,2.2) [font=\small\bfseries] {Rectangle};
+      \node[below, font=\bfseries] at (2.2,-0.2) {(b) $T$-$S$ Diagram};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The Carnot cycle represented on $P$-$V$ coordinates and $T$-$S$ coordinates. On a $T$-$S$ diagram, the Carnot cycle forms a perfect rectangle.}
+  \label{fig:carnot_diagrams}
+\end{figure}
+
+\begin{eqncard}[carnot_limits]{Carnot Reversible Limits (Maximum Possible)}
+\begin{align}
+  \eta_{\text{Carnot}} &= 1 - \frac{T_C}{T_H} \\
+  \text{COP}_{R, \text{Carnot}} &= \frac{T_C}{T_H - T_C} \\
+  \text{COP}_{HP, \text{Carnot}} &= \frac{T_H}{T_H - T_C}
+\end{align}
+\tcblower
+\textbf{Carnot's Theorem:}
+\begin{enumerate}
+  \item The efficiency of an irreversible heat engine is strictly less than the efficiency of a reversible (Carnot) engine operating between the same two temperatures: $\eta_{\text{irrev}} < \eta_{\text{Carnot}}$.
+  \item The efficiencies of all reversible engines operating between the same two reservoirs are identical, regardless of the working substance (air, steam, refrigerant).
+\end{enumerate}
+\textbf{Absolute Requirement:} All temperatures $T_H$ and $T_C$ must be plugged into these equations in \textbf{Kelvin} (or Rankine)!
+\end{eqncard}
+
+\section{Real \& Idealized Engine Cycles}
+\index{Otto cycle} \index{Diesel cycle} \index{Rankine cycle} \index{Brayton cycle}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of Standard Engineering Power and Propulsion Cycles}
+  \label{tab:engine_cycles}
+  \small
+  \begin{tabularx}{\textwidth}{@{} l p{2.4cm} p{3.2cm} X @{}}
+    \toprule
+    \textbf{Cycle} & \textbf{Application} & \textbf{Process Sequence} & \textbf{Thermal Efficiency Formula} \\
+    \midrule
+    \textbf{Carnot} & Upper bound & 2 Isothermal, 2 Isentropic & $\eta = 1 - \frac{T_C}{T_H}$ \\
+    \textbf{Otto}   & Gasoline engine & 2 Isochoric, 2 Isentropic & $\eta = 1 - \frac{1}{r^{\gamma - 1}}$ \quad ($r = V_{\max}/V_{\min}$) \\
+    \textbf{Diesel} & Diesel engine & 1 Isobaric ($Q_{\text{in}}$), 1 Isochoric, 2 Isentropic & $\eta = 1 - \frac{1}{r^{\gamma-1}}\left[\frac{r_c^\gamma - 1}{\gamma(r_c - 1)}\right]$ \\
+    \textbf{Brayton}& Gas turbine / Jet & 2 Isobaric, 2 Isentropic & $\eta = 1 - \frac{1}{r_p^{(\gamma-1)/\gamma}}$ \quad ($r_p = P_2/P_1$) \\
+    \textbf{Rankine}& Steam power plant & 2 Isobaric, 2 Isentropic & $\eta = \frac{w_{\text{turb}} - w_{\text{pump}}}{q_{\text{boiler}}} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}$ \\
+    \textbf{Stirling}& External comb. & 2 Isothermal, 2 Isochoric & Reaches $\eta_{\text{Carnot}}$ with ideal regeneration \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+

@@ -1,0 +1,224 @@
+
+% ==============================================================================
+% PREAMBLE: PACKAGES & TYPOGRAPHY
+% ==============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% Layout & Spacing
+\usepackage[
+  letterpaper,
+  left=0.75in,
+  right=0.75in,
+  top=0.75in,
+  bottom=0.75in,
+  headheight=14pt,
+  footskip=0.4in
+]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{setspace}
+
+% Mathematics
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{cancel}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\sisetup{
+  per-mode = fraction,
+  inter-unit-product = \ensuremath{{}\cdot{}},
+  exponent-product = \times
+}
+\usepackage{physics}
+
+% Tables, Graphics & Colors
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, decorations.markings, calc, patterns, positioning, shapes.geometric}
+
+% Advanced Boxes & Formatting
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% Indexing
+\usepackage{imakeidx}
+\makeindex[intoc, title=Subject Index, columns=2]
+
+% Hyperlinks & Cross-Referencing
+\usepackage[
+  hidelinks,
+  colorlinks=true,
+  linkcolor=chapBlue,
+  citecolor=secTeal,
+  urlcolor=secTeal,
+  bookmarksnumbered=true
+]{hyperref}
+\usepackage{bookmark}
+\usepackage{cleveref}
+
+% ==============================================================================
+% COLOR PALETTE & DESIGN SYSTEM
+% ==============================================================================
+\definecolor{chapBlue}{HTML}{1B3A4B}    % Deep navy - chapter headings
+\definecolor{secTeal}{HTML}{2E7D8C}     % Teal - section headings
+\definecolor{subTeal}{HTML}{457B9D}     % Muted teal - subsection headings
+\definecolor{eqnBg}{HTML}{F0F7FA}       % Light ice-blue - equation cards
+\definecolor{eqnBorder}{HTML}{2E7D8C}   % Border for equation cards
+\definecolor{tipBg}{HTML}{F2F9F3}       % Soft mint - examples & solutions
+\definecolor{tipBorder}{HTML}{388E3C}   % Green border
+\definecolor{warnBg}{HTML}{FFFBEA}      % Warm amber - gotchas & warnings
+\definecolor{warnBorder}{HTML}{E67E22}  % Amber border
+\definecolor{conceptBg}{HTML}{F5F6F8}   % Light gray - key concepts
+\definecolor{conceptBorder}{HTML}{1B3A4B}
+\definecolor{histBg}{HTML}{F7F4FA}      % Lavender tint - biography cards
+\definecolor{histBorder}{HTML}{7E57C2}  % Deep purple
+\definecolor{tableRowAlt}{HTML}{F9FBFC} % Table row zebra tint
+
+% ==============================================================================
+% CUSTOM BOX ENVIRONMENTS
+% ==============================================================================
+
+% 1. Master Equation Card
+\newtcolorbox[auto counter, number within=chapter]{eqncard}[2][]{
+  enhanced,
+  breakable,
+  colback=eqnBg,
+  colframe=eqnBorder,
+  arc=3mm,
+  boxrule=1pt,
+  leftrule=4pt,
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=eqnBorder,
+  title={Equation \thetcbcounter: #2},
+  attach boxed title to top left={yshift=-2mm, xshift=5mm},
+  boxed title style={sharp corners=downhill, arc=2mm, boxrule=0.5pt},
+  top=4mm, bottom=3mm, left=3mm, right=3mm,
+  label={eqn:#1}
+}
+
+% 2. Worked Example
+\newtcolorbox[auto counter, number within=chapter]{example}[2][]{
+  enhanced,
+  breakable,
+  colback=tipBg,
+  colframe=tipBorder,
+  arc=2mm,
+  boxrule=0.8pt,
+  leftrule=3.5pt,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=tipBorder,
+  title={Worked Example \thetcbcounter: #2},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={sharp corners=downhill, arc=1.5mm, boxrule=0.5pt},
+  top=4mm, bottom=3mm, left=3mm, right=3mm,
+  label={ex:#1}
+}
+
+% 3. Common Trap / Gotcha Box
+\newtcolorbox{gotcha}[1]{
+  enhanced,
+  breakable,
+  colback=warnBg,
+  colframe=warnBorder,
+  arc=2mm,
+  boxrule=0.8pt,
+  leftrule=4pt,
+  fonttitle=\bfseries\color{warnBorder},
+  colbacktitle=warnBg,
+  title={{\large\bfseries\color{warnBorder}[TRAP]} \textbf{COMPETITION TRAP:} #1},
+  top=2mm, bottom=2mm, left=3mm, right=3mm
+}
+
+% 4. Key Concept Callout
+\newtcolorbox{keyconcept}[1]{
+  enhanced,
+  breakable,
+  colback=conceptBg,
+  colframe=conceptBorder,
+  arc=2mm,
+  boxrule=0.8pt,
+  leftrule=3.5pt,
+  fonttitle=\bfseries\color{conceptBorder},
+  colbacktitle=conceptBg,
+  title={\textbf{CORE PRINCIPLE:} #1},
+  top=2mm, bottom=2mm, left=3mm, right=3mm
+}
+
+% 5. Biography Card for History
+\newtcolorbox{biocard}[2]{
+  enhanced,
+  breakable,
+  colback=histBg,
+  colframe=histBorder,
+  arc=2.5mm,
+  boxrule=0.8pt,
+  leftrule=4pt,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=histBorder,
+  title={#1 \hfill \textnormal{\small (#2)}},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={arc=1.5mm, boxrule=0.5pt},
+  top=4mm, bottom=3mm, left=3mm, right=3mm
+}
+
+% ==============================================================================
+% HEADERS & FOOTERS (FANCYHDR)
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\bfseries\color{chapBlue}\thepage\quad\textbar\quad\textnormal{\leftmark}}
+\fancyhead[RO]{\textnormal{\rightmark}\quad\textbar\quad\bfseries\color{chapBlue}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ==============================================================================
+% HEADING FORMATTING (TITLESEC)
+% ==============================================================================
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{chapBlue}}
+  {\Large\textsc{\chaptertitlename} \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{25pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{secTeal}}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{subTeal}}
+  {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Convenient custom math notations
+\newcommand{\celsiusdeg}{^\circ\text{C}}
+\newcommand{\fahrenheitdeg}{^\circ\text{F}}
+\newcommand{\kelvindeg}{\text{ K}}
+\newcommand{\rankinedeg}{^\circ\text{R}}
+\newcommand{\newtondeg}{^\circ\text{N}}
+\newcommand{\romerdeg}{^\circ\text{R\o}}
+\newcommand{\reaumurdeg}{^\circ\text{R\'e}}
+\newcommand{\reaumuralt}{^\circ\text{Re}}
+\newcommand{\delisledeg}{^\circ\text{De}}
+\newcommand{\delislealt}{^\circ\text{D}}
+\newcommand{\wedgwooddeg}{^\circ\text{W}}
+\newcommand{\leidendeg}{^\circ\text{L}}
+

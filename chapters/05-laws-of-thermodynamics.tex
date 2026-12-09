@@ -1,0 +1,95 @@
+% ==============================================================================
+% CHAPTER 5: LAWS OF THERMODYNAMICS
+% ==============================================================================
+\chapter{The Laws of Thermodynamics}
+\label{chap:laws}
+
+\section{The First Law of Thermodynamics}
+\index{First Law} \index{internal energy} \index{enthalpy}
+The First Law is the rigorous statement of the \textbf{conservation of energy} applied to thermal systems:
+\begin{equation}
+  \Delta U = Q - W \quad \iff \quad dU = \delta Q - \delta W
+\end{equation}
+where $dU$ is an exact differential of a state function, whereas $\delta Q$ and $\delta W$ are inexact differentials representing path-dependent energy transfers.
+
+\begin{keyconcept}{Joule's Law for Ideal Gases}
+For an ideal gas, the internal energy $U$ depends \textbf{only on temperature}, completely independent of volume or pressure:
+\[
+  U = U(T) \implies dU = n C_v dT \implies \Delta U = n C_v \Delta T
+\]
+This holds true for \textbf{any} process undergone by an ideal gas (even isobaric or non-quasi-static expansions)!
+\end{keyconcept}
+
+\section{Enthalpy (\texorpdfstring{$H$}{H}) -- State/National Level}
+\index{enthalpy}
+Enthalpy is a Legendre-transformed state function defined to evaluate constant-pressure systems and open flow streams:
+\begin{eqncard}[enthalpy]{Enthalpy Definition and Relations}
+\begin{equation}
+  H \equiv U + PV \quad \xrightarrow{\text{Ideal Gas}} \quad \Delta H = n C_p \Delta T
+\end{equation}
+\tcblower
+\textbf{Significance:}
+\begin{itemize}[noitemsep]
+  \item In a closed system at constant pressure ($dP = 0$): $dH = dU + P\,dV + V\,dP = (\delta Q - P\,dV) + P\,dV = \delta Q$. Thus, $Q_p = \Delta H$.
+  \item In steady open flow devices (turbines, compressors, nozzles): $\dot{W}_{\text{shaft}} \approx \dot{m}(h_{\text{in}} - h_{\text{out}})$.
+  \item \textbf{Mayer's Relation:} For molar heat capacities, \(C_p-C_v=R\). Equivalently, for total heat capacities, \(C_{p,\text{tot}}-C_{v,\text{tot}}=nR\).
+\end{itemize}
+\end{eqncard}
+
+\section{The Second Law of Thermodynamics}
+\index{Second Law} \index{Clausius} \index{Kelvin-Planck}
+The Second Law dictates the irreversible directionality of macroscopic time and imposes fundamental limits on heat-to-work conversion:
+\begin{itemize}
+  \item \textbf{Kelvin-Planck Statement:} It is impossible for any device operating on a thermodynamic cycle to receive heat from a single thermal reservoir and produce a net amount of work. (No $100\%$ efficient heat engine).
+  \item \textbf{Clausius Statement:} It is impossible to construct a cyclic device that transfers heat from a colder body to a hotter body without requiring external work input. (Heat cannot spontaneously flow uphill).
+\end{itemize}
+
+\begin{keyconcept}{Equivalence of Kelvin-Planck and Clausius Formulations}
+Violation of one statement immediately violates the other: If a violation of Clausius existed (heat $Q$ flows spontaneously from $T_C$ to $T_H$), coupling it to a standard heat engine would create a net heat engine operating with a single reservoir, violating Kelvin-Planck!
+\end{keyconcept}
+
+\section{Entropy (\texorpdfstring{$S$}{S}) -- State/National Level}
+\index{entropy} \index{Clausius inequality} \index{Boltzmann entropy}
+
+\begin{eqncard}[entropy]{Entropy Definitions and Ideal Gas Relations}
+\begin{align}
+  \text{Macroscopic (Clausius):}\quad dS &\equiv \left(\frac{\delta Q_{\text{rev}}}{T}\right) \implies \Delta S = \int_1^2 \frac{\delta Q_{\text{rev}}}{T} \\
+  \text{Clausius Inequality:}\quad \oint \frac{\delta Q}{T} &\le 0 \quad (\text{Equality holds strictly for reversible cycles}) \\
+  \text{Ideal Gas ($T$ and $V$):}\quad \Delta S &= n C_v \ln\left(\frac{T_2}{T_1}\right) + n R \ln\left(\frac{V_2}{V_1}\right) \\
+  \text{Ideal Gas ($T$ and $P$):}\quad \Delta S &= n C_p \ln\left(\frac{T_2}{T_1}\right) - n R \ln\left(\frac{P_2}{P_1}\right) \\
+  \text{Microscopic (Boltzmann):}\quad S &= k_B \ln \Omega
+\end{align}
+\tcblower
+\textbf{Variables \& Units:}
+\begin{itemize}[noitemsep]
+  \item $S$: Entropy (\si{\joule\per\kelvin}).
+  \item $\Omega$: Thermodynamic probability (total number of microstates compatible with the macroscopic state).
+\end{itemize}
+\textbf{Principle of Entropy Increase:} For any isolated system (such as the universe as a whole), $\Delta S_{\text{isolated}} \ge 0$. Reversible processes have $\Delta S_{\text{univ}} = 0$; all real irreversible processes generate entropy: $\Delta S_{\text{univ}} > 0$.
+\end{eqncard}
+
+\section{The Third Law of Thermodynamics -- State/National}
+\index{Third Law} \index{Nernst}
+\begin{keyconcept}{The Third Law (Nernst Heat Theorem)}
+The entropy of a pure, perfectly crystalline substance approaches zero as the absolute temperature approaches absolute zero ($0\kelvindeg$):
+\[
+  \lim_{T \to 0\text{ K}} S = 0
+\]
+\textbf{Physical Consequences:}
+\begin{enumerate}
+  \item It provides an absolute baseline for entropy measurements (unlike internal energy and enthalpy, which are defined only relative to arbitrary reference states).
+  \item \textbf{Unattainability of Absolute Zero:} It is physically impossible to cool any finite system down to $0\kelvindeg$ in a finite number of thermodynamic steps.
+\end{enumerate}
+\end{keyconcept}
+
+\section{Fundamental Thermodynamic Relations \& Maxwell Relations}
+\index{Maxwell relations}
+Combining the First and Second Laws ($dU = T\,dS - P\,dV$) yields the four fundamental thermodynamic differentials:
+\begin{align}
+  dU &= T\,dS - P\,dV \quad &\implies \quad \left(\frac{\partial T}{\partial V}\right)_S &= -\left(\frac{\partial P}{\partial S}\right)_V \\
+  dH &= T\,dS + V\,dP \quad &\implies \quad \left(\frac{\partial T}{\partial P}\right)_S &= \left(\frac{\partial V}{\partial S}\right)_P \\
+  dF &= -S\,dT - P\,dV \quad &\implies \quad \left(\frac{\partial S}{\partial V}\right)_T &= \left(\frac{\partial P}{\partial T}\right)_V \\
+  dG &= -S\,dT + V\,dP \quad &\implies \quad -\left(\frac{\partial S}{\partial P}\right)_T &= \left(\frac{\partial V}{\partial T}\right)_P
+\end{align}
+These allow non-measurable quantities (like entropy derivatives) to be calculated from laboratory $P$-$V$-$T$ measurements.
+

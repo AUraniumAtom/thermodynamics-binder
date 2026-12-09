@@ -1,0 +1,61 @@
+% ==============================================================================
+% CHAPTER 9: MATHEMATICAL METHODS FOR THERMODYNAMICS
+% ==============================================================================
+\chapter{Mathematical Methods \& Calculations}
+\label{chap:math}
+
+While Division C rules state questions are restricted to arithmetic, multi-step algebra, and geometric areas/volumes, competitive invitationals and national-level tests frequently include calculus-based questions or logarithmic derivations.
+
+\section{Essential Algebraic \& Proportionality Techniques}
+\index{proportionality reasoning}
+A huge fraction of multiple-choice questions test direct scaling rather than numerical computation:
+\begin{itemize}
+  \item \textbf{Radiative Power Scaling:} If absolute temperature doubles ($T_2 = 2T_1$), radiative emission increases by $2^4 = 16\times$!
+  \item \textbf{Reversible Adiabatic Scaling:} For a reversible adiabatic expansion of a diatomic gas ($\gamma = 1.4$) where volume triples ($V_2 = 3V_1$):
+  \[
+    P_2 = P_1 \left(\frac{V_1}{V_2}\right)^\gamma = P_1 (3)^{-1.4} \approx 0.215\,P_1
+  \]
+  \[
+    T_2 = T_1 \left(\frac{V_1}{V_2}\right)^{\gamma - 1} = T_1 (3)^{-0.4} \approx 0.644\,T_1
+  \]
+\end{itemize}
+
+\section{Geometric Area and Volume Formulations}
+\index{geometry formulas}
+Required for calculating heat transfer areas, boundary displacements, and cylinder capacities:
+\begin{table}[htbp]
+  \centering
+  \caption{Geometric Formulas for Heat Transfer and Work Computations}
+  \label{tab:geom_formulas}
+  \begin{tabularx}{\textwidth}{@{} l c c X @{}}
+    \toprule
+    \textbf{Geometry} & \textbf{Surface Area ($A$)} & \textbf{Volume ($V$)} & \textbf{Conduction Resistance ($R_{\text{th}}$)} \\
+    \midrule
+    \textbf{Planar Wall} & $A = W \times H$ & $V = A \times L$ & $R = \frac{L}{kA}$ \\
+    \textbf{Cylinder / Pipe} & $A_{\text{curved}} = 2\pi r L$ & $V = \pi r^2 L$ & $R = \frac{\ln(r_2/r_1)}{2\pi k L}$ \\
+    \textbf{Sphere} & $A = 4\pi r^2$ & $V = \frac{4}{3}\pi r^3$ & $R = \frac{r_2 - r_1}{4\pi k r_1 r_2}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Introductory Calculus Extensions in Thermodynamics}
+\index{calculus}
+\begin{itemize}
+  \item \textbf{Boundary Work as Definite Integrals} (quasi-static path):
+  \[
+    W = \int_{V_1}^{V_2} P(V)\,dV
+  \]
+  For isothermal ideal gas ($P = nRT/V$):
+  \[
+    W = \int_{V_1}^{V_2} \frac{nRT}{V}\,dV = nRT \left[ \ln V \right]_{V_1}^{V_2} = nRT \ln\left(\frac{V_2}{V_1}\right)
+  \]
+  \item \textbf{Variable Specific Heat Integrals:} When $c_p(T) = a + bT + cT^2$:
+  \[
+    \Delta H = \int_{T_1}^{T_2} n c_p(T)\,dT = n \left[ a(T_2 - T_1) + \frac{b}{2}(T_2^2 - T_1^2) + \frac{c}{3}(T_2^3 - T_1^3) \right]
+  \]
+  \item \textbf{Transient Convective Cooling (Separation of Variables):}
+  \[
+    mc \frac{dT}{dt} = -hA(T - T_\infty) \implies \int_{T_0}^T \frac{dT'}{T' - T_\infty} = -\frac{hA}{mc}\int_0^t dt' \implies \ln\left(\frac{T - T_\infty}{T_0 - T_\infty}\right) = -\frac{t}{\tau}
+  \]
+\end{itemize}
+

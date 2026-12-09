@@ -1,0 +1,24 @@
+% ==============================================================================
+% CHAPTER 12: COMMON MISTAKES & COMPETITION TIPS
+% ==============================================================================
+\chapter{Common Competition Traps \& Pro Tips}
+\label{chap:tips}
+
+\begin{gotcha}{Top 10 High-Frequency Competition Errors}
+\begin{enumerate}
+  \item \textbf{Failure to Use Absolute Temperature:} Plugging $\celsiusdeg$ into $PV=nRT$, $T_H/T_C$, or $\sigma T^4$ yields immediate disaster! Always check: \textit{``Is my temperature in Kelvin?''}
+  \item \textbf{Sign of Work in First Law:} Did the test define $\Delta U = Q - W$ or $\Delta U = Q + W$? In SO tests, assume $\Delta U = Q - W$ unless $W$ is explicitly designated as ``work done ON system.''
+  \item \textbf{Units of Gas Constant $R$:} $R = \SI{8.314}{\joule\per\mole\per\kelvin}$ requires $P$ in \si{\pascal} and $V$ in \si{\metre\cubed}! If you enter $P$ in \si{\kilo\pascal} and $V$ in \si{\litre}, your units cancel coincidentally ($\si{\kilo\pascal}\times\si{\litre} = \si{\joule}$), but mixing \si{\kilo\pascal} with \si{\metre\cubed} creates a $1000\times$ error!
+  \item \textbf{Gauge vs. Absolute Pressure:} $P_{\text{abs}} = P_{\text{gauge}} + P_{\text{atm}}$. If a tire pressure gauge reads $\SI{32.0}{\text{psi}}$, absolute pressure is $32.0 + 14.7 = \SI{46.7}{\text{psi}}$ ($\approx \SI{322}{\kilo\pascal}$)!
+  \item \textbf{Significant Figures Penalty:} Always retain at least 4 guard digits during intermediate algebraic calculations, and round strictly to 3 significant figures at the final step unless requested otherwise.
+  \item \textbf{Overlooking Phase Change in Calorimetry:} Always check if heat transferred is sufficient to cross the melting or boiling plateau!
+  \item \textbf{Reversible Adiabatic vs. Isothermal Curve Slopes:} On a $P$-$V$ plane, the reversible adiabatic slope is strictly $\gamma$ times steeper than the isothermal slope:
+  \[
+    \left(\frac{dP}{dV}\right)_{\text{adiabatic}} = -\gamma \frac{P}{V} \quad \text{vs.} \quad \left(\frac{dP}{dV}\right)_{\text{isothermal}} = -\frac{P}{V}
+  \]
+  \item \textbf{Molar vs. Specific Heat Capacities:} Watch out for units: \si{\joule\per\kilogram\per\kelvin} ($c$) vs.\ \si{\joule\per\mole\per\kelvin} ($c_m$). Molar mass $M$ must convert between them.
+  \item \textbf{Heat Engine Efficiency vs. Refrigerator COP:} Efficiency cannot exceed 1.0 (or 100\%). COP can (and normally does) exceed 1.0 (typical heat pump COP is 3 to 5)!
+  \item \textbf{Radiant Net Transfer Direction:} Radiant heat flows in both directions simultaneously; net transfer is $\dot{Q}_{\text{net}} = \varepsilon \sigma A (T_1^4 - T_2^4)$.
+\end{enumerate}
+\end{gotcha}
+

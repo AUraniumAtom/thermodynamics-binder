@@ -1,0 +1,22 @@
+# Generated build tree
+build/
+
+# LaTeX auxiliary, index, and log outputs
+*.aux
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# Root-level output PDF (build PDFs live under build/, ignored above).
+# Do not ignore PDFs globally: future source assets may legitimately be PDFs.
+/ThermodynamicsBinder.pdf

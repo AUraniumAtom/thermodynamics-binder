@@ -1,0 +1,80 @@
+% ==============================================================================
+% CHAPTER 10: WORKED COMPETITION PROBLEMS
+% ==============================================================================
+\chapter{Worked Examples \& Problem-Solving Strategies}
+\label{chap:problems}
+
+\begin{example}[calorimetry_ice_steam]{Multi-Phase Calorimetry Challenge}
+\textbf{Problem:} An insulated container contains $\SI{0.500}{\kilogram}$ of liquid water at $20.0\celsiusdeg$. A student adds $\SI{0.100}{\kilogram}$ of ice at $-15.0\celsiusdeg$ and injects $\SI{0.020}{\kilogram}$ of steam at $100.0\celsiusdeg$. Assuming no heat exchange with the container or surroundings, determine the final equilibrium temperature and the final mass of each phase.
+Data: $c_{\text{ice}} = \SI{2090}{\joule\per\kilogram\per\celsiusdeg}$, $c_{\text{water}} = \SI{4184}{\joule\per\kilogram\per\celsiusdeg}$, $L_f = \SI{334000}{\joule\per\kilogram}$, $L_v = \SI{2260000}{\joule\per\kilogram}$.
+
+\textbf{Solution:}
+\begin{enumerate}
+  \item Establish a reference state: All matter converted to liquid water at $0.0\celsiusdeg$.
+  \item Calculate thermal energy required to bring ice to liquid at $0\celsiusdeg$:
+  \[
+    Q_{\text{ice}\to0\celsiusdeg} = m_{\text{ice}}c_{\text{ice}}(0 - (-15)) + m_{\text{ice}}L_f
+  \]
+  \[
+    Q_{\text{ice}} = (0.100)(2090)(15) + (0.100)(334000) = 3135 + 33400 = \SI{36535}{\joule} \text{ (Deficit)}
+  \]
+  \item Calculate thermal energy released by cooling the liquid water to $0\celsiusdeg$:
+  \[
+    Q_{\text{water}\to0\celsiusdeg} = m_w c_w (20.0 - 0) = (0.500)(4184)(20.0) = \SI{41840}{\joule} \text{ (Surplus)}
+  \]
+  \item Calculate energy released by condensing steam and cooling it to $0\celsiusdeg$:
+  \begin{align*}
+    Q_{\text{steam}\to0\celsiusdeg} &= m_s L_v + m_s c_w (100.0 - 0) \\
+    &= (0.020)(2260000) + (0.020)(4184)(100) = 45200 + 8368 = \SI{53568}{\joule}
+  \end{align*}
+  \item Net energy relative to $0\celsiusdeg$ liquid water:
+  \[
+    Q_{\text{net}} = -36535 + 41840 + 53568 = +\SI{58873}{\joule}
+  \]
+  Since $Q_{\text{net}} > 0$, all ice has melted, all steam has condensed, and the final state is \textbf{entirely liquid water} at $T_f > 0\celsiusdeg$!
+  \item Total liquid mass: $m_{\text{total}} = 0.500 + 0.100 + 0.020 = \SI{0.620}{\kilogram}$.
+  \item Compute final equilibrium temperature:
+  \[
+    T_f = \frac{Q_{\text{net}}}{m_{\text{total}} c_w} = \frac{58873}{(0.620)(4184)} = \frac{58873}{2594.08} \approx \SI{22.7}{\celsiusdeg}
+  \]
+\end{enumerate}
+\end{example}
+
+\begin{example}[cycle_analysis]{Complete Engine Cycle Analysis}
+\textbf{Problem:} One mole ($n = \SI{1.0}{\mole}$) of an ideal monatomic gas ($\gamma = 5/3, C_v = \frac{3}{2}R, C_p = \frac{5}{2}R$) undergoes a closed three-step cycle:
+\begin{itemize}[noitemsep]
+  \item State 1: $P_1 = \SI{100}{\kilo\pascal}$, $V_1 = \SI{0.020}{\metre\cubed}$.
+  \item Process $1 \to 2$: Isochoric heating to $P_2 = \SI{300}{\kilo\pascal}$.
+  \item Process $2 \to 3$: Isobaric expansion to $V_3 = \SI{0.060}{\metre\cubed}$.
+  \item Process $3 \to 1$: Linear path on $P$-$V$ diagram returning directly to State 1.
+\end{itemize}
+Compute the net work done per cycle, heat added $Q_{\text{in}}$, and thermal efficiency $\eta$.
+
+\textbf{Solution:}
+\begin{enumerate}
+  \item \textbf{Net Work ($W_{\text{net}}$):} On a $P$-$V$ diagram, net work is the enclosed triangular area:
+  \begin{align*}
+    W_{\text{net}} &= \frac{1}{2}(V_3 - V_1)(P_2 - P_1) \\
+    &= \frac{1}{2}(0.060 - 0.020)\,\si{\metre\cubed} \times (300000 - 100000)\,\si{\pascal} = \SI{4000}{\joule} = \SI{4.0}{\kilo\joule}
+  \end{align*}
+  Since the cycle traverses clockwise, $W_{\text{net}} > 0$ (engine produces positive work).
+  \item \textbf{Heat Added ($Q_{\text{in}}$):} Heat enters during legs $1\to2$ and $2\to3$:
+  \begin{itemize}
+    \item Leg $1\to2$ (Isochoric): $W_{12} = 0$.
+    \[
+      Q_{12} = \Delta U_{12} = n C_v \Delta T = \frac{3}{2}(300000 - 100000)(0.020) = \SI{6000}{\joule}
+    \]
+    \item Leg $2\to3$ (Isobaric):
+    \begin{align*}
+      Q_{23} &= n C_p \Delta T = \frac{5}{2}P_2(V_3 - V_2) \\
+      &= \frac{5}{2}(300000)(0.060 - 0.020) = \SI{30000}{\joule}
+    \end{align*}
+  \end{itemize}
+  Total heat added: $Q_{\text{in}} = Q_{12} + Q_{23} = 6000 + 30000 = \SI{36000}{\joule}$.
+  \item \textbf{Thermal Efficiency:}
+  \[
+    \eta = \frac{W_{\text{net}}}{Q_{\text{in}}} = \frac{4000}{36000} = \frac{1}{9} \approx 11.1\%
+  \]
+\end{enumerate}
+\end{example}
+
