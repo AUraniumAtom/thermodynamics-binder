@@ -62,18 +62,20 @@ The six fundamental phase transitions are:
     \node[chapBlue, font=\small, rotate=35] at (4.0, 2.7) {Vaporization Curve};
 
     % Solid-Liquid: Normal vs Water anomalous
-    \draw[very thick, color=red!80!black, dashed] (TP) to[out=110, in=260] (2.1, 4.7) node[above, font=\footnotesize, align=center] {Water ($\mathrm{H}_2\mathrm{O}$)\\(Negative Slope)};
-    \draw[very thick, color=blue!80!black] (TP) to[out=70, in=250] (3.2, 4.7) node[above, font=\footnotesize, align=center] {Typical Substance\\(Positive Slope)};
+    \draw[very thick, color=red!80!black, dashed] (TP) to[out=110, in=260] (1.8, 4.1);
+    \node[anchor=south east, font=\footnotesize, align=right] at (2.1, 4.1) {Water ($\mathrm{H}_2\mathrm{O}$)\\(Negative Slope)};
+    \draw[very thick, color=blue!80!black] (TP) to[out=70, in=250] (3.5, 4.1);
+    \node[anchor=south west, font=\footnotesize, align=left] at (3.5, 4.1) {Typical\\Substance\\(Positive Slope)};
 
     % Points
-    \filldraw[black] (TP) circle (2.5pt) node[below right=2pt, font=\bfseries] {Triple Point ($T_t, P_t$)};
+    \filldraw[black] (TP) circle (2.5pt) node[below right=2pt, font=\small\bfseries, align=left] {Triple Point\\($T_t, P_t$)};
     \filldraw[red!80!black] (CP) circle (2.5pt) node[right=2pt, font=\bfseries] {Critical Point ($T_c, P_c$)};
 
     % Phase Labels
     \node[font=\large\bfseries\color{gray!80!black}] at (1.0, 3.2) {SOLID};
     \node[font=\large\bfseries\color{gray!80!black}] at (3.4, 3.6) {LIQUID};
-    \node[font=\large\bfseries\color{gray!80!black}] at (4.8, 1.2) {VAPOR / GAS};
-    \node[font=\bfseries\color{orange!80!black}, align=center] at (5.8, 4.7) {Supercritical\\Fluid Region};
+    \node[anchor=west, font=\large\bfseries\color{gray!80!black}, align=left] at (4.9, 1.2) {VAPOR /\\GAS};
+    \node[font=\bfseries\color{orange!80!black}, align=center] at (6.2, 4.7) {Supercritical\\Fluid Region};
   \end{tikzpicture}
   \caption{General pressure-temperature ($P$-$T$) phase diagram comparing normal substances with the anomalous negative melting slope of water.}
   \label{fig:pt_diagram}

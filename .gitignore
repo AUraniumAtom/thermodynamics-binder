@@ -20,3 +20,8 @@ build/
 # Root-level output PDF (build PDFs live under build/, ignored above).
 # Do not ignore PDFs globally: future source assets may legitimately be PDFs.
 /ThermodynamicsBinder.pdf
+
+# Kilo configuration
+.kilo/
+kilo/
+kilo.jsonc
