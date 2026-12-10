@@ -1,7 +1,7 @@
 # Thermodynamics Binder
 
 A complete Science Olympiad Division C Thermodynamics reference binder for the
-2026--2027 season. The document covers theory, exact mathematical formulations,
+2026–2027 season. The document covers theory, exact mathematical formulations,
 State/National extensions, worked examples, historical context, reference data,
 competition traps, a diagnostic practice test, and a two-page quick equation
 sheet.
